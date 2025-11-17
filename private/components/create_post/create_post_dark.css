@@ -1,8 +1,8 @@
-#create_post_container {
+#create-post-container {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%);
+  transform: translate(-50%, -50%);
   background-color: var(--dark-dark-gray);
   display: flex;
   flex-direction: column;
@@ -12,12 +12,12 @@
   transition: 0.3s ease-in-out;
 }
 
-#write_post {
+#write-post {
   margin: 1rem;
   margin-bottom: 0;
 }
 
-#file_post {
+#file-post {
   margin: 1rem;
   margin-top: 0;
   background-color: transparent;
