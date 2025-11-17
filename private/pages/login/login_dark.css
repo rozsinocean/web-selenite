@@ -1,0 +1,17 @@
+body {
+  place-items: center;
+  color: var(--white);
+  grid-template-columns: 1fr;
+}
+
+main {
+  padding: 3rem;
+  height: auto;
+  position: relative;
+  max-width: 35rem;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--dark-light-gray);
+  background-color: var(--dark-dark-gray);
+  gap: 1rem;
+}

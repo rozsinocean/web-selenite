@@ -1,0 +1,4 @@
+@import url("./global.css");
+@import url("./light.css");
+@import url("./../../../private/components/create_post/create_post_light.css");
+@import url("./../../../private/components/navbar/navbar_light.css");

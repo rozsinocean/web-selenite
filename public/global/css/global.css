@@ -1,0 +1,166 @@
+/* Core Latin (English, Turkish, etc.) */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap");
+
+/* Arabic */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap");
+
+/* Devanagari (Hindi, Marathi, Nepali) */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap");
+
+/* Hebrew */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;700&display=swap");
+
+/* Thai */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700&display=swap");
+
+/* Chinese Simplified */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap");
+
+/* Japanese */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap");
+
+/* Korean */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap");
+
+/* Emoji support */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap");
+
+:root {
+  --white: #ffffff;
+  --light-light-gray: #f2f2f2;
+  --light-gray: #e4e4e4;
+  --light-dark-gray: #b8b8b8;
+  --gray: #808080;
+  --dark-light-gray: #272727;
+  --dark-gray: #202020;
+  --dark-dark-gray: #111111;
+  --black: #0a0a0a;
+
+  --accent-color: #007bff;
+  --err-color: #ff002b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari",
+    "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans SC", "Noto Sans JP",
+    "Noto Sans KR", "Noto Color Emoji", sans-serif;
+}
+
+input,
+textarea,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--white) inset;
+  -webkit-text-fill-color: inherit;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  pointer-events: none;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+::placeholder {
+  color: var(--gray);
+  opacity: 1;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button:focus {
+  outline: none;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent-color);
+}
+
+button img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+b,
+p,
+div,
+i,
+a {
+  font-size: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  color: var(--gray);
+}
+
+form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.flex-h {
+  display: flex;
+  gap: 1rem;
+}
+
+.flex-v {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.small-avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 100%;
+}
+
+.hidden {
+  display: none;
+}

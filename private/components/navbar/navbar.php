@@ -1,0 +1,20 @@
+<nav>
+    <div class="flex-v">
+        <a href="<?= $base ?>/profile" class="info">
+            <img src="" alt="a" srcset="" />
+            <h3>ERROR</h3>
+        </a>
+
+        <ul>
+            <li><a href="<?= $base ?>/"><?= $translation['navbar']['home'] ?></a></li>
+            <li><a href="<?= $base ?>/conversations"><?= $translation['navbar']['conversation'] ?></a></li>
+            <li><a href="<?= $base ?>/notifications"><?= $translation['navbar']['notification'] ?></a></li>
+            <li><a href="<?= $base ?>/definitions"><?= $translation['navbar']['definition'] ?></a></li>
+        </ul>
+    </div>
+
+    <div>
+        <button id="add-post-btn"><?= $translation['navbar']['add_post'] ?></button>
+        <button id="logout-btn"><?= $translation['navbar']['signout'] ?></button>
+    </div>
+</nav>

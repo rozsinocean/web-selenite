@@ -1,0 +1,75 @@
+nav {
+  max-width: 12rem;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--dark-dark-gray);
+  color: var(--white);
+  border-right: 1px solid var(--dark-gray);
+}
+
+nav .info {
+  margin: 3rem;
+  margin-bottom: 0;
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+nav .info {
+  margin: 3rem;
+  margin-bottom: 0;
+  width: 100%;
+  max-width: 12rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+nav .info img {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--white);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+nav .info h3 {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+nav li {
+  width: 100%;
+}
+
+nav li a {
+  padding: 1rem 3rem;
+  width: 100%;
+  display: flex;
+  transition: 0.1s ease;
+}
+
+nav li a:hover {
+  background-color: var(--dark-gray);
+}
+
+nav #logout-btn {
+  width: initial;
+  margin: 2rem;
+}
+
+nav #logout-btn:hover {
+  background-color: var(--err-color);
+  color: var(--white);
+}
+
+nav #add-post-btn {
+  margin-left: 2rem;
+}
