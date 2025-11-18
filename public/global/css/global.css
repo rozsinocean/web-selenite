@@ -84,7 +84,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--accent-color);
 }
@@ -147,12 +148,14 @@ form {
 .flex-h {
   display: flex;
   gap: 1rem;
+  align-items: center;
 }
 
 .flex-v {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  align-items: center;
 }
 
 .small-avatar {

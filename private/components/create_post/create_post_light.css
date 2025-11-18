@@ -1,27 +1,62 @@
-#create-post-container {
+#create-post-form {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: var(--light-light-gray);
+  padding-bottom: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   border-radius: 1rem;
   border: 1px solid var(--light-gray);
+  box-shadow: 0 0 1.5rem var(--light-dark-gray);
+  background-color: var(--light-light-gray);
   transition: 0.3s ease-in-out;
 }
 
 #write-post {
-  margin: 1rem;
-  margin-bottom: 0;
+  margin-inline: 1rem;
+  padding: 0.5rem;
+  resize: none;
   background-color: var(--white);
 }
 
 #file-post {
-  margin: 1rem;
-  margin-top: 0;
   background-color: transparent;
   color: var(--black);
   border: 0;
+}
+
+#submit-post {
+  padding-inline: 1rem;
+}
+
+.create-post-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  padding-bottom: 0;
+}
+
+.create-post-header img {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 100%;
+  background-color: var(--black);
+}
+
+.create-post-footer {
+  margin-inline: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#close-post-creation {
+  padding: 0.5rem 1rem;
+}
+
+#close-post-creation:hover {
+  background-color: var(--err-color);
 }

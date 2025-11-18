@@ -61,6 +61,7 @@ main::-webkit-scrollbar-thumb:hover {
   background-color: var(--dark-gray); /* darker on hover */
 }
 
+textarea,
 input {
   padding: 1rem;
   width: initial;
