@@ -77,8 +77,9 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 const BASE_URL = "<?= $base ?>";
 </script>
 
-<script src="<?= $base ?>/public/global/js/theme_changer.js"></script>
-<script src="<?= $base ?>/public/global/js/lang_changer.js"></script>
-<script src="<?= $base ?>/public/pages/login/auth_login.js"></script>
+<script type="module" src="<?= $base ?>/public/global/js/main.js"></script>
+<script type="module"
+    src="<?= $base ?>/public/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/main_<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>.js">
+</script>
 
 </html>

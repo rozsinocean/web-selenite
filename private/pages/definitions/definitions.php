@@ -83,5 +83,8 @@ const BASE_URL = "<?= $base ?>";
 </script>
 
 <script type="module" src="<?= $base ?>/public/global/js/main.js"></script>
+<script type="module"
+    src="<?= $base ?>/public/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/main_<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>.js">
+</script>
 
 </html>

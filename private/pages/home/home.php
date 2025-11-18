@@ -44,8 +44,9 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 const BASE_URL = "<?= $base ?>";
 </script>
 
-<script src="<?= $base ?>/public/global/js/auth_verify.js"></script>
-<script src="<?= $base ?>/public/global/js/auth_logout.js"></script>
-<script src="<?= $base ?>/public/pages/home/get_posts.js"></script>
+<script type="module" src="<?= $base ?>/public/global/js/main.js"></script>
+<script type="module"
+    src="<?= $base ?>/public/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/main_<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>.js">
+</script>
 
 </html>

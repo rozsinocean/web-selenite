@@ -11,7 +11,7 @@ async function verifyAuth() {
     const data = await response.json();
 
     if (!response.ok || !data) {
-      throw new Error("Its not working man");
+      throw new Error("Request failed");
     }
   } catch (err) {
     console.error(err);
