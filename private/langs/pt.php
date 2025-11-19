@@ -3,15 +3,15 @@ return [
     'base' => [
         'username' => 'Desconhecido',
         'avatar' => './public/global/img/avatar.svg',
-        'avatar_alt'   => 'Imagem do avatar',
+        'avatar_alt' => 'Imagem de avatar',
         'background' => './public/global/img/background.svg',
-        'background_alt'   => 'Imagem do background',
+        'background_alt' => 'Imagem de fundo',
         'search' => './public/global/img/search.gif',
-        'search_alt'   => 'GIF de Pesquisa',
+        'search_alt' => 'GIF de pesquisa',
     ],
     'login' => [
         'page_title' => 'Iniciar sessão',
-        'title' => 'Aceda à sua conta',
+        'title' => 'Entre na sua conta',
         'subtitle' => 'Entre na Selenite e continue a sua jornada de partilha e criatividade.',
         'email' => 'Endereço de e-mail',
         'password' => 'Palavra-passe',
@@ -28,7 +28,7 @@ return [
         'password' => 'Palavra-passe',
         'confirm_password' => 'Confirmar palavra-passe',
         'birth' => 'Data de nascimento',
-        'birth_sub' => 'Esta informação é privada e não será exibida publicamente nem usada para personalizar o conteúdo que vê.',
+        'birth_sub' => 'Esta informação é privada e não será mostrada publicamente nem usada para personalizar o conteúdo que vê.',
         'day' => 'Dia',
         'month' => 'Mês',
         'year' => 'Ano',
@@ -38,11 +38,11 @@ return [
     ],
     'navbar' => [
         'home' => 'Início',
-        'username'     => 'Desconhecido',
+        'username' => 'Desconhecido',
         'conversation' => 'Mensagens',
         'notification' => 'Notificações',
         'definition' => 'Definições',
-        'add_post' => 'Criar postagem',
+        'add_post' => 'Criar publicação',
         'signout' => 'Terminar sessão'
     ],
     'home' => [
@@ -55,7 +55,7 @@ return [
         'page_title' => 'Perfil',
         'view_all' => 'Publicações',
         'view_communities' => 'Comunidades',
-        'view_likes' => 'Gostos',
+        'view_likes' => 'Favoritos',
     ],
     'notifications' => [
         'page_title' => 'Notificações'
@@ -83,7 +83,7 @@ return [
             '1' => 'A publicação é exclusiva',
         ],
         'textarea' => 'Escreva aqui...',
-        'file_input'   => 'Carregar imagem',
-        'submit'       => 'Publicar',
+        'file_input' => 'Carregar imagem',
+        'submit' => 'Publicar',
     ],
 ];

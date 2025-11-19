@@ -1,25 +1,34 @@
 <?php
 return [
+    'base' => [
+        'username' => 'Unknown',
+        'avatar' => './public/global/img/avatar.svg',
+        'avatar_alt' => 'Avatar image',
+        'background' => './public/global/img/background.svg',
+        'background_alt' => 'Background image',
+        'search' => './public/global/img/search.gif',
+        'search_alt' => 'Search GIF',
+    ],
     'login' => [
         'page_title' => 'Sign In',
-        'title' => 'Access your account',
-        'subtitle' => 'Log into Selenite and continue your journey of sharing and creativity.',
+        'title' => 'Access Your Account',
+        'subtitle' => 'Log in to Selenite and continue your journey of sharing and creativity.',
         'email' => 'Email address',
         'password' => 'Password',
         'button' => 'Sign In',
-        'register_text' => 'Don’t have an account yet?',
+        'register_text' => 'Don’t have an account?',
         'register_link' => 'Create your account here',
     ],
     'register' => [
         'page_title' => 'Create Account',
-        'title' => 'Create your account',
-        'subtitle' => 'Join the Selenite community and share your talent, knowledge and creativity.',
+        'title' => 'Create Your Account',
+        'subtitle' => 'Join the Selenite community and share your talent, knowledge, and creativity.',
         'username' => 'Username',
         'email' => 'Email address',
         'password' => 'Password',
         'confirm_password' => 'Confirm password',
         'birth' => 'Date of birth',
-        'birth_sub' => 'This information is private and will not be publicly displayed or used to personalise the content you see.',
+        'birth_sub' => 'This information is private and will not be publicly displayed or used to personalize your content.',
         'day' => 'Day',
         'month' => 'Month',
         'year' => 'Year',
@@ -29,10 +38,12 @@ return [
     ],
     'navbar' => [
         'home' => 'Home',
+        'username' => 'Unknown',
         'conversation' => 'Messages',
         'notification' => 'Notifications',
         'definition' => 'Settings',
-        'signout' => 'Sign out',
+        'add_post' => 'Create Post',
+        'signout' => 'Sign Out',
     ],
     'home' => [
         'page_title' => 'Home',
@@ -57,13 +68,22 @@ return [
         'language' => [
             'name' => 'English',
             'title' => 'Language',
-            'sub_title' => 'Choose the app language.',
+            'sub_title' => 'Choose the application language.',
         ],
         'theme' => [
             'title' => 'Theme',
             'sub_title' => 'Switch between light and dark mode as you prefer.',
             'light' => 'Light',
-            'dark'=> 'Dark'
+            'dark' => 'Dark',
         ],
+    ],
+    'create_post' => [
+        'exclusive_options' => [
+            '0' => 'The post is not exclusive',
+            '1' => 'The post is exclusive',
+        ],
+        'textarea' => 'Write here...',
+        'file_input' => 'Upload image',
+        'submit' => 'Post',
     ],
 ];
