@@ -4,7 +4,7 @@
             <img src="<?= $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
             <h3><?= $translation['base']['username'] ?></h3>
         </div>
-        <div>
+        <div class="flex-h">
             <select name="exclusive" id="exclusive">
                 <option value="0">
                     <?= $translation['create_post']['exclusive_options']['0'] ?>
