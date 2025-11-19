@@ -32,7 +32,7 @@ async function getAll() {
       const hasAvatar = post.author_avatar && post.image.trim() !== "";
 
       const postHTML = `
-        <div class="post flex-v">
+        <div class="post flex-v" id=${post.post_id}>
             <div class="info">
               ${
                 hasAvatar
@@ -48,20 +48,18 @@ async function getAll() {
                 : ""
             }
             <div class="flex-h">
-                <div class="flex-h">
+                <a class="flex-h ${post.is_liked ? "liked" : ""}" id="like-btn">
                     <img src="./public/global/img/${
                       theme == "dark" ? "light" : "dark"
                     }/heart.png" alt="Like icon">
-                    <div class="${post.is_liked ? "liked" : ""}">${
-        post.likes ? post.like : 0
-      }</div>
-                </div>
-                <div class="flex-h">
+                    <div>${post.likes ? post.likes : 0}</div>
+                </a>
+                <a class="flex-h" id="comment-btn">
                     <img src="./public/global/img/${
                       theme == "dark" ? "light" : "dark"
                     }/comment.png" alt="Comment icon">
                     <div>${post.comment ? post.comment : 0}</div>
-                </div>
+                </a>
             </div>
         </div>
         <div class="hr"></div>

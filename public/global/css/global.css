@@ -170,3 +170,8 @@ form {
 .align-center {
   align-self: center;
 }
+
+.liked {
+  filter: invert(28%) sepia(92%) saturate(7470%) hue-rotate(356deg)
+    brightness(95%) contrast(90%);
+}

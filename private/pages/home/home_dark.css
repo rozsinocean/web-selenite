@@ -57,3 +57,9 @@ main {
   aspect-ratio: 16 / 9;
   border-radius: 1rem;
 }
+
+.post-container a {
+  user-select: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
