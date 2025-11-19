@@ -11,6 +11,7 @@ $routes = [
     '/home'  => 'private/pages/home/home.php',
     '/login'    => 'private/pages/login/login.php',
     '/register' => 'private/pages/register/register.php',
+    '/profile' => 'private/pages/profile/profile.php',
     '/conversations'  => 'private/pages/conversations/conversations.php',
     '/notifications'  => 'private/pages/notifications/notifications.php',
     '/definitions'  => 'private/pages/definitions/definitions.php',

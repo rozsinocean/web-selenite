@@ -26,16 +26,17 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
     <main>
         <section class="header">
-            <img src="<?= $translation['base']['background'] ?>" alt="<?= $translation['base']['background_alt'] ?>">
-            <img src="<?= $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
+            <img src="<?= $base . $translation['base']['background'] ?>"
+                alt="<?= $translation['base']['background_alt'] ?>">
+            <img src="<?= $base . $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
             <h2><?= $translation['base']['username'] ?></h2>
         </section>
 
         <section class="content flex-v">
             <div class="view-selector">
-                <a href="http://"><?= $translation['profile']['view_all'] ?></a>
-                <a href="http://"><?= $translation['profile']['view_communities'] ?></a>
-                <a href="http://"><?= $translation['profile']['view_likes'] ?></a>
+                <a id="view-all"><?= $translation['home']['view_all'] ?></a>
+                <a id="view-communities"><?= $translation['home']['view_communities'] ?></a>
+                <a id="view-search"><?= $translation['home']['view_search'] ?></a>
             </div>
 
             <div class="post-container">

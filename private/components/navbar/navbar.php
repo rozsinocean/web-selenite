@@ -1,7 +1,7 @@
 <nav>
     <div class="flex-v">
         <a id="profile-link" href="<?= $base ?>/profile" class="info">
-            <img id="avatar" src="<?= $translation['base']['avatar'] ?>"
+            <img id="avatar" src="<?= $base . $translation['base']['avatar'] ?>"
                 alt="<?= $translation['base']['avatar_alt'] ?>" />
             <h3 id="username"><?= $translation['base']['username'] ?></h3>
         </a>
