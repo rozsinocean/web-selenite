@@ -1,4 +1,4 @@
-import { CURRENT_PROFILE } from "./main.js";
+import { CURRENT_PROFILE } from "./../main.js";
 
 const create_post_form = document.getElementById("create-post-form");
 const create_post = document.getElementById("add-post-btn");

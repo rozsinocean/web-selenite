@@ -21,7 +21,6 @@ form.addEventListener("submit", async (e) => {
       throw new Error(data.error || "Invalid credentials");
     }
 
-    localStorage.setItem("authToken", data.token);
     document.cookie = `authToken=${data.token}; path=/; max-age=${
       60 * 60 * 24 * 7
     }`;

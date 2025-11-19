@@ -1,5 +1,7 @@
+import getCookie from "./read_cookie.js";
+
 async function verifyAuth() {
-  const token = localStorage.getItem("authToken");
+  const token = getCookie("authToken");
 
   try {
     const response = await fetch("http://localhost/api-selenite/auth/verify", {

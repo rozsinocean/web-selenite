@@ -2,13 +2,6 @@ main {
   color: var(--white);
 }
 
-img {
-  width: 1rem;
-  height: 1rem;
-  background-color: var(--white);
-  border-radius: 100%;
-}
-
 .header {
   background: transparent;
   border: none;

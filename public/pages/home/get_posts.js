@@ -1,10 +1,13 @@
+import getCookie from "./../../global/js/utils/read_cookie.js";
+
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
 
 let current_page = "view_all";
 
 async function getAll() {
-  const token = localStorage.getItem("authToken");
+  const token = getCookie("authToken");
+  const theme = getCookie("theme");
 
   try {
     const response = await fetch("http://localhost/api-selenite/posts", {
@@ -46,13 +49,17 @@ async function getAll() {
             }
             <div class="flex-h">
                 <div class="flex-h">
-                    <img src="" alt="">
+                    <img src="./public/global/img/${
+                      theme == "dark" ? "light" : "dark"
+                    }/heart.png" alt="Like icon">
                     <div class="${post.is_liked ? "liked" : ""}">${
         post.likes ? post.like : 0
       }</div>
                 </div>
                 <div class="flex-h">
-                    <img src="" alt="">
+                    <img src="./public/global/img/${
+                      theme == "dark" ? "light" : "dark"
+                    }/comment.png" alt="Comment icon">
                     <div>${post.comment ? post.comment : 0}</div>
                 </div>
             </div>
@@ -64,13 +71,13 @@ async function getAll() {
     });
 
     post_container.innerHTML += `
-          <div class="end-message">
+          <div class="align-center">
             <p>There's no more here</p>
           </div>
         `;
   } catch (err) {
     console.error("Error loading posts:", err);
-    post_container.innerHTML = `<p class="error">Failed to load posts.</p>`;
+    post_container.innerHTML = `<p class="align-center">Failed to load posts.</p>`;
   }
 }
 

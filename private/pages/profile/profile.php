@@ -26,9 +26,9 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
     <main>
         <section class="header">
-            <img src="" alt="">
-            <img src="" alt="">
-            <h2>Name</h2>
+            <img src="<?= $translation['base']['background'] ?>" alt="<?= $translation['base']['background_alt'] ?>">
+            <img src="<?= $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
+            <h2><?= $translation['base']['username'] ?></h2>
         </section>
 
         <section class="content flex-v">
@@ -39,27 +39,8 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
             </div>
 
             <div class="post-container">
-                <?php for ($j = 0; $j < 5; $j++) { ?>
-                <div class="post flex-v">
-                    <div class="info">
-                        <img src="" alt="">
-                        <h3>ERROR</h3>
-                    </div>
-                    <div>text</div>
-                    <img src="" alt="" class="img-content">
-                    <div class="flex-h">
-                        <div class="flex-h">
-                            <img src="" alt="">
-                            <div>0</div>
-                        </div>
-                        <div class="flex-h">
-                            <img src="" alt="">
-                            <div>0</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="hr"></div>
-                <?php }?>
+                <img class="align-center" src="<?= $translation['base']['search'] ?>"
+                    alt="<?= $translation['base']['search_alt'] ?>" width="40">
             </div>
         </section>
     </main>

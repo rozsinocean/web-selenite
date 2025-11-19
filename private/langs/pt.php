@@ -1,5 +1,14 @@
 <?php
 return [
+    'base' => [
+        'username' => 'Desconhecido',
+        'avatar' => './public/global/img/avatar.svg',
+        'avatar_alt'   => 'Imagem do avatar',
+        'background' => './public/global/img/background.svg',
+        'background_alt'   => 'Imagem do background',
+        'search' => './public/global/img/search.gif',
+        'search_alt'   => 'GIF de Pesquisa',
+    ],
     'login' => [
         'page_title' => 'Iniciar sessão',
         'title' => 'Aceda à sua conta',
@@ -29,6 +38,7 @@ return [
     ],
     'navbar' => [
         'home' => 'Início',
+        'username'     => 'Desconhecido',
         'conversation' => 'Mensagens',
         'notification' => 'Notificações',
         'definition' => 'Definições',
@@ -66,5 +76,14 @@ return [
             'light' => 'Claro',
             'dark' => 'Escuro'
         ],
+    ],
+    'create_post' => [
+        'exclusive_options' => [
+            '0' => 'A publicação não é exclusiva',
+            '1' => 'A publicação é exclusiva',
+        ],
+        'textarea' => 'Escreva aqui...',
+        'file_input'   => 'Carregar imagem',
+        'submit'       => 'Publicar',
     ],
 ];

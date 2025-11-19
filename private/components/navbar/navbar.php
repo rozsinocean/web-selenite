@@ -1,8 +1,8 @@
 <nav>
     <div class="flex-v">
         <a href="<?= $base ?>/profile" class="info">
-            <img src="" alt="a" srcset="" />
-            <h3>ERROR</h3>
+            <img src="<?= $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>" />
+            <h3><?= $translation['base']['username'] ?></h3>
         </a>
 
         <ul>

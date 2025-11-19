@@ -1,7 +1,7 @@
 export let CURRENT_PROFILE = null;
 
-import "./auth_logout.js";
-import "./auth_verify.js";
-import "./create_post.js";
-import "./lang_changer.js";
-import "./theme_changer.js";
+import "./utils/auth_verify.js";
+import "./nav/auth_logout.js";
+import "./nav/create_post.js";
+import "./def/lang_changer.js";
+import "./def/theme_changer.js";
