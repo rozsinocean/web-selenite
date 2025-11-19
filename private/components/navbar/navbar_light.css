@@ -1,4 +1,5 @@
 nav {
+  padding-block: 3rem;
   width: 100%;
   height: 100%;
   display: flex;
@@ -9,33 +10,18 @@ nav {
 }
 
 nav .info {
-  margin: 3rem;
-  margin-bottom: 0;
-  width: 100%;
-  max-width: 12rem;
+  margin-inline: 3rem;
   display: flex;
   gap: 0.5rem;
   align-items: center;
 }
 
 nav .info img {
-  flex-shrink: 0;
   width: 2rem;
   height: 2rem;
   background-color: var(--black);
-  border-radius: 50%;
+  border-radius: 100%;
   object-fit: cover;
-}
-
-nav .info h3 {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-nav li {
-  width: 100%;
 }
 
 nav li a {
@@ -50,7 +36,7 @@ nav li a:hover {
 }
 
 nav #logout-btn {
-  margin: 2rem;
+  margin-inline: 2rem;
 }
 
 nav #logout-btn:hover {
@@ -59,5 +45,5 @@ nav #logout-btn:hover {
 }
 
 nav #add-post-btn {
-  margin-left: 2rem;
+  margin-inline: 2rem;
 }

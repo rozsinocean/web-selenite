@@ -13,7 +13,7 @@
         </ul>
     </div>
 
-    <div>
+    <div class="flex-v">
         <button id="add-post-btn"><?= $translation['navbar']['add_post'] ?></button>
         <button id="logout-btn"><?= $translation['navbar']['signout'] ?></button>
     </div>
