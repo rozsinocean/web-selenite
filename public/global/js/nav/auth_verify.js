@@ -33,6 +33,6 @@ const path = window.location.pathname;
 const segments = path.split("/");
 const nowOn = segments[segments.length - 1];
 
-if (!nowOn == "register" && !nowOn == "login") {
+if (nowOn != "register" && nowOn != "login") {
   verifyAuth();
 }
