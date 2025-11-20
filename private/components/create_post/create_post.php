@@ -1,7 +1,7 @@
 <form id="create-post-form" class="hidden">
     <div class="create-post-header">
         <div class="flex-h">
-            <img src="<?= $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
+            <img src="<?= $base . $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
             <h3><?= $translation['base']['username'] ?></h3>
         </div>
         <div class="flex-h">

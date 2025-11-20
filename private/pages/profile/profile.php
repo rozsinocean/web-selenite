@@ -40,7 +40,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
             </div>
 
             <div class="post-container">
-                <img class="align-center" src="<?= $translation['base']['search'] ?>"
+                <img class="align-center" src="<?= $base . $translation['base']['search'] ?>"
                     alt="<?= $translation['base']['search_alt'] ?>" width="40">
             </div>
         </section>

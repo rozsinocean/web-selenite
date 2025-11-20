@@ -1,9 +1,8 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
+import { state } from "./../../global/js/state.js";
 
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
-
-let current_page = "view_all";
 
 async function getAll() {
   const token = getCookie("authToken");
@@ -89,10 +88,12 @@ async function getAll() {
 view_all.addEventListener("click", async (e) => {
   e.preventDefault();
 
-  if (current_page !== "view_all") {
-    current_page = "view_all";
+  if (state.profile_current_page !== "view_all") {
+    state.profile_current_page = "view_all";
     getAll();
   }
 });
 
-getAll();
+if (state.profile_current_page == "view_all") {
+  getAll();
+}
