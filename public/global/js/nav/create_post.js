@@ -1,4 +1,6 @@
-import { CURRENT_PROFILE } from "./../main.js";
+import getCookie from "../utils/read_cookie.js";
+import { state } from "./../state.js";
+import { encodeImageFileAsBase64 } from "./../utils/encodeBase64.js";
 
 const create_post_form = document.getElementById("create-post-form");
 const create_post = document.getElementById("add-post-btn");
@@ -23,19 +25,29 @@ if (submit_post) {
   submit_post.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    const token = localStorage.getItem("authToken");
+    const token = getCookie("authToken");
 
     const text = create_post_form.write_post.value.trim();
-    const image = create_post_form.file_post.value.trim();
+    const image = create_post_form.file_post.files[0];
+
+    let imageData = null;
+    let mimeType = null;
+
+    if (image) {
+      const { base64, mime } = await encodeImageFileAsBase64(image);
+      imageData = base64;
+      mimeType = mime;
+    }
 
     if (!text && !image) {
       throw new Error("Text and image cannot be empty at the same time.");
     }
 
     const formData = {
-      community_id: CURRENT_PROFILE,
+      community_id: state.current_profile,
       text: text,
-      image: image,
+      image: imageData,
+      mime: mimeType,
       exclusive: create_post_form.exclusive.value,
     };
 

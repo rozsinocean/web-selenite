@@ -1,5 +1,3 @@
-export let CURRENT_PROFILE = null;
-
 import "./utils/outside_popup.js";
 import "./nav/auth_verify.js";
 import "./nav/auth_logout.js";
