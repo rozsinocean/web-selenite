@@ -29,38 +29,52 @@ async function getAll() {
     posts.forEach((post) => {
       const hasText = post.text && post.text.trim() !== "";
       const hasImage = post.image && post.image.trim() !== "";
-      const hasAvatar = post.author_avatar && post.image.trim() !== "";
+      const hasAvatar = post.author_avatar && post.author_avatar.trim() !== "";
+      const hasCommunity = post.community_id && post.community_id.trim() !== "";
 
       const postHTML = `
         <div class="post flex-v" id=${post.post_id}>
-            <div class="info">
-              ${
-                hasAvatar
-                  ? `<img src="data:image/png;base64,${post.author_avatar}" alt="Post image" class="small-avatar">`
-                  : `<img src="./public/global/img/avatar.svg" alt="Post image" class="small-avatar">`
-              }
-              <h3>${post.author_name || "Unknown"}</h3>
-            </div>
-            ${hasText ? `<div>${post.text}</div>` : ""}
-            ${
-              hasImage
-                ? `<img src="data:image/png;base64,${post.image}" alt="Post image" class="img-content">`
-                : ""
-            }
-            <div class="flex-h">
-                <a class="flex-h ${post.is_liked ? "liked" : ""}" id="like-btn">
-                    <img src="./public/global/img/${
-                      theme == "dark" ? "light" : "dark"
-                    }/heart.png" alt="Like icon">
-                    <div>${post.likes ? post.likes : 0}</div>
-                </a>
-                <a class="flex-h" id="comment-btn">
-                    <img src="./public/global/img/${
-                      theme == "dark" ? "light" : "dark"
-                    }/comment.png" alt="Comment icon">
-                    <div>${post.comment ? post.comment : 0}</div>
-                </a>
-            </div>
+          ${
+            hasCommunity
+              ? `<a href="${BASE_URL}/profile/${
+                  post.community_id
+                }" class="info">
+                ${
+                  hasAvatar
+                    ? `<img src="data:${post.community_mime};base64,${post.community_avatar}" alt="Community avatar" class="small-avatar">`
+                    : `<img src="${BASE_URL}./public/global/img/avatar.svg" alt="Community avatar" class="small-avatar">`
+                }
+                <h3>${post.name || "Unknown"}</h3>
+              </a>`
+              : `<a href="${BASE_URL}/profile/${post.author_id}" class="info">
+                ${
+                  hasAvatar
+                    ? `<img src="data:${post.avatar_mime};base64,${post.author_avatar}" alt="User avatar" class="small-avatar">`
+                    : `<img src="${BASE_URL}/public/global/img/avatar.svg" alt="User avatar" class="small-avatar">`
+                }
+                <h3>${post.name || "Unknown"}</h3>
+              </a>`
+          }
+          ${hasText ? `<div>${post.text}</div>` : ""}
+          ${
+            hasImage
+              ? `<img src="data:${post.mime};base64,${post.image}" alt="Post image" class="img-content">`
+              : ""
+          }
+          <div class="flex-h">
+              <a class="flex-h ${post.is_liked ? "liked" : ""}" id="like-btn">
+                  <img src="${BASE_URL}/public/global/img/${
+        theme == "dark" ? "light" : "dark"
+      }/heart.png" alt="Like icon">
+                  <div>${post.likes ? post.likes : 0}</div>
+              </a>
+              <a class="flex-h" id="comment-btn">
+                  <img src="${BASE_URL}/public/global/img/${
+        theme == "dark" ? "light" : "dark"
+      }/comment.png" alt="Comment icon">
+                  <div>${post.comments ? post.comments : 0}</div>
+              </a>
+          </div>
         </div>
         <div class="hr"></div>
       `;
