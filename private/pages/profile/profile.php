@@ -17,6 +17,8 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
         href="<?= $base ?>/public/global/css/main_<?= htmlspecialchars($theme) ?>.css" />
     <link rel="stylesheet" id="base-theme"
         href="<?= $base ?>/private/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/<?= pathinfo(__FILE__, PATHINFO_FILENAME) . "_" . htmlspecialchars($theme) ?>.css" />
+    <link rel="stylesheet" id="base-theme"
+        href="<?= $base ?>/private/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/header.css" />
 </head>
 
 
@@ -29,9 +31,14 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
         <section class="header">
             <img id="profile-background" src="<?= $base . $translation['base']['background'] ?>"
                 alt="<?= $translation['base']['background_alt'] ?>">
-            <img id="profile-avatar" src="<?= $base . $translation['base']['avatar'] ?>"
-                alt="<?= $translation['base']['avatar_alt'] ?>">
-            <h2 id="profile-name"><?= $translation['base']['username'] ?></h2>
+            <div class="flex-h">
+                <img id="profile-avatar" src="<?= $base . $translation['base']['avatar'] ?>"
+                    alt="<?= $translation['base']['avatar_alt'] ?>">
+                <div class="flex-v">
+                    <h2 id="profile-name"><?= $translation['base']['username'] ?></h2>
+                    <button id="follow-btn">Follow</button>
+                </div>
+            </div>
         </section>
 
         <section class="content flex-v">
