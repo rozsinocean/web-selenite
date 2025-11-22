@@ -1,5 +1,5 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
-import { state } from "../../global/js/state.js";
+import { state, setState } from "../../global/js/state.js";
 
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
@@ -104,7 +104,7 @@ view_all.addEventListener("click", async (e) => {
   e.preventDefault();
 
   if (state.profile_current_page !== "view_all") {
-    state.profile_current_page = "view_all";
+    setState({ profile_current_page: "view_all" });
     getAll();
   }
 });

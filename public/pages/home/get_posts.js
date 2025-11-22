@@ -1,4 +1,4 @@
-import { state } from "../../global/js/state.js";
+import { state, setState } from "../../global/js/state.js";
 import getCookie from "./../../global/js/utils/read_cookie.js";
 
 const view_all = document.getElementById("view-all");
@@ -96,7 +96,7 @@ view_all.addEventListener("click", async (e) => {
   e.preventDefault();
 
   if (state.home_current_page !== "view_all") {
-    state.home_current_page = "view_all";
+    setState({ home_current_page: "view_all" });
     getAll();
   }
 });

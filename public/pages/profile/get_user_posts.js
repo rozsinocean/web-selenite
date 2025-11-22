@@ -104,7 +104,7 @@ view_all.addEventListener("click", async (e) => {
   e.preventDefault();
 
   if (state.profile_current_page !== "view_all") {
-    state.profile_current_page = "view_all";
+    setState({ profile_current_page: "view_all" });
     getAll();
   }
 });

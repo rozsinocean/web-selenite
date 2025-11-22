@@ -1,5 +1,5 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
-import { state } from "../../global/js/state.js";
+import { state, setState } from "../../global/js/state.js";
 
 const view_communities = document.getElementById("view-communities");
 const community_container = document.querySelector(".post-container");
@@ -59,6 +59,7 @@ view_communities.addEventListener("click", async (e) => {
 
   if (state.home_current_page !== "view_communities") {
     state.home_current_page = "view_communities";
+    setState({ home_current_page: "view_communities" });
     getCommunities();
   }
 });
