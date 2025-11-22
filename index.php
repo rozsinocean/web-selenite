@@ -11,7 +11,6 @@ $routes = [
     '/home'  => 'private/pages/home/home.php',
     '/login'    => 'private/pages/login/login.php',
     '/register' => 'private/pages/register/register.php',
-    '/profile' => 'private/pages/profile/profile.php',
     '/conversations'  => 'private/pages/conversations/conversations.php',
     '/notifications'  => 'private/pages/notifications/notifications.php',
     '/definitions'  => 'private/pages/definitions/definitions.php',
@@ -22,6 +21,10 @@ if (isset($routes[$path])) {
 } elseif (preg_match("#^/profile/(\d+)$#", $path, $matches)) {
     $userId = (int)$matches[1];
     $_GET['id'] = $userId;
+    require __DIR__ . '/private/pages/profile/profile.php';
+} elseif (preg_match("#^/community/(\d+)$#", $path, $matches)) {
+    $communityId = (int)$matches[1];
+    $_GET['id'] = $communityId;
     require __DIR__ . '/private/pages/profile/profile.php';
 } else {
     http_response_code(404);

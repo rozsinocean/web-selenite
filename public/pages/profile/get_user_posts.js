@@ -1,20 +1,21 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
-import { state } from "./../../global/js/state.js";
+import { state } from "../../global/js/state.js";
 
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
+
+const path = window.location.pathname;
+const segments = path.split("/").filter(Boolean);
+const page_is_profile = segments[segments.length - 2];
+const id_user = segments[segments.length - 1];
 
 async function getAll() {
   const token = getCookie("authToken");
   const theme = getCookie("theme");
 
-  const path = window.location.pathname;
-  const segments = path.split("/").filter(Boolean);
-  const id = segments[segments.length - 1];
-
   try {
     const response = await fetch(
-      `http://localhost/api-selenite/posts/author/${id}`,
+      `http://localhost/api-selenite/posts/author/${id_user}`,
       {
         method: "GET",
         headers: {
@@ -108,6 +109,6 @@ view_all.addEventListener("click", async (e) => {
   }
 });
 
-if (state.profile_current_page == "view_all") {
+if (state.profile_current_page == "view_all" && page_is_profile == "profile") {
   getAll();
 }
