@@ -27,10 +27,11 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
     <main>
         <section class="header">
-            <img src="<?= $base . $translation['base']['background'] ?>"
+            <img id="profile-background" src="<?= $base . $translation['base']['background'] ?>"
                 alt="<?= $translation['base']['background_alt'] ?>">
-            <img src="<?= $base . $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
-            <h2><?= $translation['base']['username'] ?></h2>
+            <img id="profile-avatar" src="<?= $base . $translation['base']['avatar'] ?>"
+                alt="<?= $translation['base']['avatar_alt'] ?>">
+            <h2 id="profile-name"><?= $translation['base']['username'] ?></h2>
         </section>
 
         <section class="content flex-v">
