@@ -102,7 +102,11 @@ async function getAll() {
 view_all.addEventListener("click", async (e) => {
   e.preventDefault();
 
-  if (state.profile_current_page !== "view_all") {
+  if (
+    state.profile_current_page !== "view_all" &&
+    page_is_profile == "profile"
+  ) {
+    console.log("inside user posts");
     setState({ profile_current_page: "view_all" });
     getAll();
   }
