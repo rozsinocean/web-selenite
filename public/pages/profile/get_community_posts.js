@@ -1,6 +1,6 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { state, setState } from "../../global/js/state.js";
-import { state, setState } from "../../global/js/utils/url_segment.js";
+import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
 
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
