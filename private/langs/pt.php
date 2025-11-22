@@ -86,4 +86,13 @@ return [
         'file_input' => 'Carregar imagem',
         'submit' => 'Publicar',
     ],
+    'create_community' => [
+        'exclusive_options' => [
+            '0' => 'A publicação não é exclusiva',
+            '1' => 'A publicação é exclusiva',
+        ],
+        'textarea' => 'Escreva aqui...',
+        'file_input' => 'Carregar imagem',
+        'submit' => 'Publicar',
+    ],
 ];

@@ -21,8 +21,9 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
 
 <body>
-    <?php require_once "./private/components/create_post/create_post.php"; ?>
     <?php require_once "./private/components/navbar/navbar.php"; ?>
+    <?php require_once "./private/components/create_post/create_post.php"; ?>
+    <?php require_once "./private/components/create_community/create_community.php"; ?>
 
     <main>
         <section class="header">

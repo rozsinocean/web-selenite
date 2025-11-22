@@ -1,8 +1,9 @@
+import { communityBtnLoaded } from "./create_community.js";
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { state } from "./../../global/js/state.js";
 
 const view_communities = document.getElementById("view-communities");
-const post_container = document.querySelector(".post-container");
+const community_container = document.querySelector(".post-container");
 
 async function getCommunities() {
   const token = getCookie("authToken");
@@ -23,44 +24,49 @@ async function getCommunities() {
       }
     );
 
-    const posts = await response.json();
+    const communities = await response.json();
 
     if (!response.ok) {
       throw new Error(posts.error || "Failed to fetch posts");
     }
 
-    post_container.innerHTML = "";
+    community_container.innerHTML = "";
 
-    posts.forEach((post) => {
-      const hasText = post.text && post.text.trim() !== "";
-      const hasAvatar = post.author_avatar && post.image.trim() !== "";
+    communities.forEach((community) => {
+      const hasAvatar = community.avatar && community.avatar.trim() !== "";
+      const hasCategory =
+        community.category && community.category.trim() !== "";
 
-      const postHTML = `
-        <div class="post flex-v" id=${post.post_id}>
-            <div class="info">
+      const communityHTML = `
+        <div class="post flex-h">
+            <a href="${BASE_URL}/community/${
+        community.community_id
+      }" class="info">
               ${
                 hasAvatar
-                  ? `<img src="data:image/png;base64,${post.author_avatar}" alt="Post image" class="small-avatar">`
-                  : `<img src="${BASE_URL}/public/global/img/avatar.svg" alt="Post image" class="small-avatar">`
+                  ? `<img src="data:${community.avatar_mime};base64,${community.avatar}" alt="Community image" class="small-avatar">`
+                  : `<img src="${BASE_URL}/public/global/img/avatar.svg" alt="Community image" class="small-avatar">`
               }
-              <h3>${post.name || "Unknown"}</h3>
-            </div>
-            ${hasText ? `<div>${post.category}</div>` : ""}
+              <h3>${community.name || "Unknown"}</h3>
+            </a>
+            ${hasCategory ? `<div>${community.category}</div>` : ``}
         </div>
         <div class="hr"></div>
       `;
 
-      post_container.innerHTML += postHTML;
+      community_container.innerHTML += communityHTML;
     });
 
-    post_container.innerHTML += `
+    community_container.innerHTML += `
           <div class="align-center">
-            <p>There's no more here</p>
+            <button id="add-community-btn">Create</button>
           </div>
         `;
+
+    communityBtnLoaded();
   } catch (err) {
-    console.error("Error loading posts:", err);
-    post_container.innerHTML = `<p class="align-center">Failed to load posts.</p>`;
+    console.error("Error loading communities:", err);
+    community_container.innerHTML = `<p class="align-center">Failed to load posts.</p>`;
   }
 }
 
