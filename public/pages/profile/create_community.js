@@ -52,15 +52,15 @@ export async function communityBtnLoaded() {
       let backgroundMimeType = null;
 
       if (avatar) {
-        const { abase64, amime } = await encodeImageFileAsBase64(avatar);
-        avatarData = abase64;
-        avatarMimeType = amime;
+        const { base64, mime } = await encodeImageFileAsBase64(avatar);
+        avatarData = base64;
+        avatarMimeType = mime;
       }
 
       if (background) {
-        const { bbase64, bmime } = await encodeImageFileAsBase64(background);
-        backgroundData = bbase64;
-        backgroundMimeType = bmime;
+        const { base64, mime } = await encodeImageFileAsBase64(background);
+        backgroundData = base64;
+        backgroundMimeType = mime;
       }
 
       if (!name && !avatar) {
