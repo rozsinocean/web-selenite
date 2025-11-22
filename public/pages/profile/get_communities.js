@@ -1,6 +1,7 @@
 import { communityBtnLoaded } from "./create_community.js";
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { state, setState } from "./../../global/js/state.js";
+import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
 
 const view_communities = document.getElementById("view-communities");
 const community_container = document.querySelector(".post-container");
@@ -8,9 +9,7 @@ const community_container = document.querySelector(".post-container");
 async function getCommunities() {
   const token = getCookie("authToken");
 
-  const path = window.location.pathname;
-  const segments = path.split("/").filter(Boolean);
-  const id = segments[segments.length - 1];
+  const id = urlSegmentFromEnd(1);
 
   try {
     const response = await fetch(

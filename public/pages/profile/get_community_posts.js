@@ -1,13 +1,12 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { state, setState } from "../../global/js/state.js";
+import { state, setState } from "../../global/js/utils/url_segment.js";
 
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
 
-const path = window.location.pathname;
-const segments = path.split("/").filter(Boolean);
-const page_is_community = segments[segments.length - 2];
-const id_community = segments[segments.length - 1];
+const page_is_community = urlSegmentFromEnd(2);
+const id_community = urlSegmentFromEnd(1);
 
 async function getAll() {
   const token = getCookie("authToken");
