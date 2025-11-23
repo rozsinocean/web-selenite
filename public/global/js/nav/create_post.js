@@ -35,6 +35,9 @@ if (submit_post) {
 
     if (image) {
       const { base64, mime } = await encodeImageFileAsBase64(image);
+      if (!base64) {
+        throw new Error("File is bigger than 500kb");
+      }
       imageData = base64;
       mimeType = mime;
     }
