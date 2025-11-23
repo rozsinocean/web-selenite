@@ -1,4 +1,3 @@
-import { setState } from "../../global/js/state.js";
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
 
@@ -27,7 +26,6 @@ async function getUserInfo() {
       throw new Error(posts.error || "Failed to fetch posts");
     }
 
-    setState({ looking_at_communities_from_user: data.user_id });
     profile_name.innerHTML = data.name;
 
     if (data.avatar) {
@@ -37,6 +35,10 @@ async function getUserInfo() {
     if (data.background) {
       profile_background.src = `data:${data.background_mime};base64,${data.background}`;
     }
+
+    document.dispatchEvent(
+      new CustomEvent("profileInfoReady", { detail: data.user_id })
+    );
   } catch (err) {
     console.error("Error loading profile:", err);
   }

@@ -38,6 +38,10 @@ async function getCommunityInfo() {
     if (data.background) {
       profile_background.src = `data:${data.background_mime};base64,${data.background}`;
     }
+
+    document.dispatchEvent(
+      new CustomEvent("profileInfoReady", { detail: data.user_id })
+    );
   } catch (err) {
     console.error("Error loading profile:", err);
   }

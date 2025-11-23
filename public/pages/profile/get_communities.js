@@ -1,19 +1,16 @@
 import { communityBtnLoaded } from "./create_community.js";
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { state, setState } from "./../../global/js/state.js";
-import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
 
 const view_communities = document.getElementById("view-communities");
 const community_container = document.querySelector(".post-container");
 
-async function getCommunities() {
+async function getCommunities(user_id) {
   const token = getCookie("authToken");
-
-  const id = urlSegmentFromEnd(1);
 
   try {
     const response = await fetch(
-      `http://localhost/api-selenite/communities/user/${id}`,
+      `http://localhost/api-selenite/communities/user/${user_id}`,
       {
         method: "GET",
         headers: {
@@ -69,15 +66,16 @@ async function getCommunities() {
   }
 }
 
-view_communities.addEventListener("click", async (e) => {
-  e.preventDefault();
+document.addEventListener("profileInfoReady", (e) => {
+  view_communities.addEventListener("click", async (event) => {
+    event.preventDefault();
+    if (state.profile_current_page !== "view_communities") {
+      setState({ profile_current_page: "view_communities" });
+      getCommunities(e.detail);
+    }
+  });
 
-  if (state.profile_current_page !== "view_communities") {
-    setState({ profile_current_page: "view_communities" });
-    getCommunities();
+  if (state.profile_current_page == "view_communities") {
+    getCommunities(e.detail);
   }
 });
-
-if (state.profile_current_page == "view_communities") {
-  getCommunities();
-}
