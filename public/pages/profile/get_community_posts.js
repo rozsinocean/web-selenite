@@ -106,7 +106,6 @@ view_all.addEventListener("click", async (e) => {
     state.profile_current_page !== "view_all" &&
     page_is_community == "community"
   ) {
-    console.log("inside community posts");
     setState({ profile_current_page: "view_all" });
     getAll();
   }
