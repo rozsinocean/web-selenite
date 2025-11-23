@@ -19,7 +19,7 @@ async function getCommunities() {
     const communities = await response.json();
 
     if (!response.ok) {
-      throw new Error(posts.error || "Failed to fetch posts");
+      throw new Error("Failed to fetch communities");
     }
 
     community_container.innerHTML = "";
