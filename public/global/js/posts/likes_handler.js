@@ -5,7 +5,8 @@ document.addEventListener("click", async (e) => {
     e.preventDefault();
 
     const token = getCookie("authToken");
-    const post_id = e.target.closest(".post").id;
+    const post_id =
+      e.target.closest(".post")?.id || e.target.closest(".post-visualizer")?.id;
     const like_btn = e.target;
     const like_num = like_btn.querySelector("div");
 
