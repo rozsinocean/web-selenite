@@ -1,5 +1,4 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
-import { state } from "./../../global/js/state.js";
 import { encodeImageFileAsBase64 } from "../../global/js/utils/encodeBase64.js";
 
 export async function communityBtnLoaded() {

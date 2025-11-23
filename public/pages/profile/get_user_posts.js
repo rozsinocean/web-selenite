@@ -102,15 +102,11 @@ async function getAll() {
 view_all.addEventListener("click", async (e) => {
   e.preventDefault();
 
-  if (
-    state.profile_current_page !== "view_all" &&
-    page_is_profile == "profile"
-  ) {
-    setState({ profile_current_page: "view_all" });
+  if (page_is_profile == "profile") {
     getAll();
   }
 });
 
-if (state.profile_current_page == "view_all" && page_is_profile == "profile") {
+if (page_is_profile == "profile") {
   getAll();
 }

@@ -69,13 +69,6 @@ async function getCommunities(user_id) {
 document.addEventListener("profileInfoReady", (e) => {
   view_communities.addEventListener("click", async (event) => {
     event.preventDefault();
-    if (state.profile_current_page !== "view_communities") {
-      setState({ profile_current_page: "view_communities" });
-      getCommunities(e.detail);
-    }
-  });
-
-  if (state.profile_current_page == "view_communities") {
     getCommunities(e.detail);
-  }
+  });
 });
