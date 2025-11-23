@@ -1,5 +1,7 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
+import { isFollowing } from "./follow/following.js";
+import { numFollowers } from "./follow/numFollowers.js";
 
 const page_is_community = urlSegmentFromEnd(2);
 
@@ -35,6 +37,9 @@ async function getUserInfo() {
     if (data.background) {
       profile_background.src = `data:${data.background_mime};base64,${data.background}`;
     }
+
+    isFollowing();
+    numFollowers();
 
     document.dispatchEvent(
       new CustomEvent("profileInfoReady", { detail: data.user_id })

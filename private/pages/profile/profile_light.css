@@ -58,3 +58,7 @@
   cursor: pointer;
   padding: 0.5rem;
 }
+
+.following {
+  background-color: var(--accent-color);
+}

@@ -36,7 +36,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
                     alt="<?= $translation['base']['avatar_alt'] ?>">
                 <div class="flex-v">
                     <h2 id="profile-name"><?= $translation['base']['username'] ?></h2>
-                    <button id="follow-btn">Follow</button>
+                    <button id="follow-btn">Follow [<span id="followers-count">0</span>]</button>
                 </div>
             </div>
         </section>
