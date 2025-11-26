@@ -1,5 +1,7 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
+import { isMember } from "./member/isMember.js";
+import { numMembers } from "./member/numMembers.js";
 
 const page_is_community = urlSegmentFromEnd(2);
 
@@ -38,6 +40,9 @@ async function getCommunityInfo() {
     if (data.background) {
       profile_background.src = `data:${data.background_mime};base64,${data.background}`;
     }
+
+    isMember();
+    numMembers();
 
     document.dispatchEvent(
       new CustomEvent("profileInfoReady", { detail: data.user_id })
