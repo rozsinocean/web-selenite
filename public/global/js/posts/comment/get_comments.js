@@ -4,16 +4,13 @@ export async function getComments(post_id) {
   const token = getCookie("authToken");
 
   try {
-    const response = await fetch(
-      `http://localhost/api-selenite/comments/${post_id}`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await fetch(`${URL}?endpoint=comments&id=${post_id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
     const comments = await response.json();
 

@@ -1,14 +1,14 @@
 import getCookie from "../../../global/js/utils/read_cookie.js";
-import { urlSegmentFromEnd } from "../../../global/js/utils/url_segment.js";
+import getQueryParam from "../../../global/js/utils/query_parameters.js";
 const follow_btn = document.getElementById("follow-btn");
 
 export async function isMember() {
   const token = getCookie("authToken");
-  const id = urlSegmentFromEnd(1);
+  const id = getQueryParam("id");
 
   try {
     const response = await fetch(
-      `http://localhost/api-selenite/community-members/check/${id}`,
+      `${URL}?endpoint=community_members_check&id=${id}`,
       {
         method: "DELETE",
         headers: {

@@ -55,7 +55,7 @@ if (submit_post) {
     };
 
     try {
-      const response = await fetch("http://localhost/api-selenite/posts", {
+      const response = await fetch(`${URL}?endpoint=posts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

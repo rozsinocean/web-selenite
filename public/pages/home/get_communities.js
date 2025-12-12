@@ -8,7 +8,7 @@ async function getCommunities() {
   const token = getCookie("authToken");
 
   try {
-    const response = await fetch(`http://localhost/api-selenite/communities`, {
+    const response = await fetch(`${URL}?endpoint=communities`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -31,7 +31,7 @@ async function getCommunities() {
 
       const communityHTML = `
         <div class="post flex-h">
-            <a href="${BASE_URL}/community/${
+            <a href="${BASE_URL}?page=community&id=${
         community.community_id
       }" class="info">
               ${

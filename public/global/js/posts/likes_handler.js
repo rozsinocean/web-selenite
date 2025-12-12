@@ -14,15 +14,12 @@ document.addEventListener("click", async (e) => {
 
     try {
       if (like_btn.classList.contains("liked")) {
-        const response = await fetch(
-          `http://localhost/api-selenite/likes/${post_id}`,
-          {
-            method: "DELETE",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await fetch(`${URL}?endpoint=likes&id=${post_id}`, {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
         if (!response.ok) throw new Error("Request failed");
         await response.json();
@@ -30,7 +27,7 @@ document.addEventListener("click", async (e) => {
         like_btn.classList.remove("liked");
         like_num.textContent = parseInt(like_num.textContent) - 1;
       } else {
-        const response = await fetch("http://localhost/api-selenite/likes", {
+        const response = await fetch(`${URL}?endpoint=likes`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

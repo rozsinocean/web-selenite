@@ -1,10 +1,10 @@
 import getCookie from "../../../global/js/utils/read_cookie.js";
-import { urlSegmentFromEnd } from "../../../global/js/utils/url_segment.js";
+import getQueryParam from "../../../global/js/utils/query_parameters.js";
 
 const follow_btn = document.getElementById("follow-btn");
 const followers = document.getElementById("followers-count");
-const current_page = urlSegmentFromEnd(2);
-const id = urlSegmentFromEnd(1);
+const current_page = getQueryParam("page");
+const id = getQueryParam("id");
 
 if (current_page == "community") {
   follow_btn.addEventListener("click", async () => {
@@ -13,7 +13,7 @@ if (current_page == "community") {
     if (follow_btn.classList.contains("following")) {
       try {
         const response = await fetch(
-          `http://localhost/api-selenite/community-members/${id}`,
+          `${URL}?endpoint=community_members&id=${id}`,
           {
             method: "DELETE",
             headers: {
@@ -40,7 +40,7 @@ if (current_page == "community") {
     } else {
       try {
         const response = await fetch(
-          `http://localhost/api-selenite/community-members/${id}`,
+          `${URL}?endpoint=community_members&id=${id}`,
           {
             method: "POST",
             headers: {

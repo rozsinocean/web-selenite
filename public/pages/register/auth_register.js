@@ -15,19 +15,21 @@ form.addEventListener("submit", async (e) => {
   };
 
   try {
-    const res = await fetch("http://localhost/api-selenite/auth/register", {
+    const res = await fetch(`${URL}?endpoint=auth_register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
 
+    console.log(res);
     const data = await res.json();
+    console.log(data);
 
     if (!res.ok) {
       throw new Error(data.error || "Registration failed");
     }
 
-    window.location.href = `${BASE_URL}/login`;
+    window.location.href = `${BASE_URL}/?page=login`;
   } catch (err) {
     console.error("Network error:", err);
   }

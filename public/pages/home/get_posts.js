@@ -9,7 +9,7 @@ async function getAll() {
   const theme = getCookie("theme");
 
   try {
-    const response = await fetch("http://localhost/api-selenite/posts", {
+    const response = await fetch(`${URL}?endpoint=posts`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -35,7 +35,7 @@ async function getAll() {
         <div class="post flex-v" id=${post.post_id}>
           ${
             hasCommunity
-              ? `<a href="${BASE_URL}/profile/${
+              ? `<a href="${BASE_URL}?page=profile&id=${
                   post.community_id
                 }" class="info">
                 ${
@@ -45,7 +45,9 @@ async function getAll() {
                 }
                 <h3>${post.name || "Unknown"}</h3>
               </a>`
-              : `<a href="${BASE_URL}/profile/${post.author_id}" class="info">
+              : `<a href="${BASE_URL}?page=profile&id=${
+                  post.author_id
+                }" class="info">
                 ${
                   hasAvatar
                     ? `<img src="data:${post.avatar_mime};base64,${post.author_avatar}" alt="User avatar" class="small-avatar">`

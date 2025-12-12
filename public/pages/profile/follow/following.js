@@ -1,23 +1,20 @@
 import getCookie from "../../../global/js/utils/read_cookie.js";
-import { urlSegmentFromEnd } from "../../../global/js/utils/url_segment.js";
+import getQueryParam from "../../../global/js/utils/query_parameters.js";
 const follow_btn = document.getElementById("follow-btn");
 
 export async function isFollowing() {
   const token = getCookie("authToken");
-  const id = urlSegmentFromEnd(1);
+  const id = getQueryParam("id");
 
   try {
-    const response = await fetch(
-      `http://localhost/api-selenite/follows/check/${id}`,
-      {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(),
-      }
-    );
+    const response = await fetch(`${URL}?endpoint=follows_check&id=${id}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(),
+    });
 
     const value = await response.json();
 

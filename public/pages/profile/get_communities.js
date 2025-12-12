@@ -10,7 +10,7 @@ async function getCommunities(user_id) {
 
   try {
     const response = await fetch(
-      `http://localhost/api-selenite/communities/user/${user_id}`,
+      `${URL}?endpoint=communities_user&id=${user_id}`,
       {
         method: "GET",
         headers: {
@@ -35,7 +35,7 @@ async function getCommunities(user_id) {
 
       const communityHTML = `
         <div class="post flex-h">
-            <a href="${BASE_URL}/community/${
+            <a href="${BASE_URL}?page=community&id=${
         community.community_id
       }" class="info">
               ${

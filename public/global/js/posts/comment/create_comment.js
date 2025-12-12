@@ -14,7 +14,7 @@ send_comment.addEventListener("click", async (e) => {
   };
 
   try {
-    const response = await fetch(`http://localhost/api-selenite/comments`, {
+    const response = await fetch(`${URL}?endpoint=comments`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

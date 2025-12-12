@@ -80,6 +80,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
 <script>
 const BASE_URL = "<?= $base ?>";
+const URL = "<?= URL ?>";
 </script>
 
 <script type="module" src="<?= $base ?>/public/global/js/main.js"></script>

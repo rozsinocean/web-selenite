@@ -1,9 +1,9 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
-import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
+import getQueryParam from "../../global/js/utils/query_parameters.js";
 import { isMember } from "./member/isMember.js";
 import { numMembers } from "./member/numMembers.js";
 
-const page_is_community = urlSegmentFromEnd(2);
+const page_is_community = getQueryParam("page");
 
 async function getCommunityInfo() {
   const token = getCookie("authToken");
@@ -11,19 +11,16 @@ async function getCommunityInfo() {
   const profile_name = document.getElementById("profile-name");
   const profile_avatar = document.getElementById("profile-avatar");
   const profile_background = document.getElementById("profile-background");
-  const id = urlSegmentFromEnd(1);
+  const id = getQueryParam("id");
 
   try {
-    const response = await fetch(
-      `http://localhost/api-selenite/communities/${id}`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await fetch(`${URL}?endpoint=communities&id=${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
     const data = await response.json();
 

@@ -52,7 +52,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
             <div class="flex-h">
                 <p><?= $translation['register']['signin_text'] ?></p>
-                <a href="<?= $base ?>/login"><?= $translation['register']['signin_link'] ?></a>
+                <a href="<?= $base ?>?page=login"><?= $translation['register']['signin_link'] ?></a>
             </div>
 
             <button><?= $translation['register']['button'] ?></button>
@@ -93,6 +93,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
 <script>
 const BASE_URL = "<?= $base ?>";
+const URL = "<?= URL ?>";
 </script>
 
 <script type="module" src="<?= $base ?>/public/global/js/main.js"></script>

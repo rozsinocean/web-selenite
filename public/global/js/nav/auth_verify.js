@@ -1,3 +1,4 @@
+import getQueryParam from "../utils/query_parameters.js";
 import getCookie from "../utils/read_cookie.js";
 
 const username = document.getElementById("username");
@@ -8,7 +9,7 @@ async function verifyAuth() {
   const token = getCookie("authToken");
 
   try {
-    const response = await fetch("http://localhost/api-selenite/auth/verify", {
+    const response = await fetch(`${URL}?endpoint=auth_verify`, {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
@@ -22,17 +23,14 @@ async function verifyAuth() {
 
     username.textContent = data.name;
     if (data.avatar) avatar.src = data.avatar;
-    profile_link.href = profile_link.href + `/${data.user_id}`;
+    profile_link.href = profile_link.href + `?page=profile&id=${data.user_id}`;
   } catch (err) {
     console.error(err);
-    window.location.href = `${BASE_URL}/login`;
+    window.location.href = `${BASE_URL}?page=login`;
   }
 }
 
-const path = window.location.pathname;
-const segments = path.split("/");
-const nowOn = segments[segments.length - 1];
-
-if (nowOn != "register" && nowOn != "login") {
+const current_page = getQueryParam("page");
+if (current_page !== "register" && current_page !== "login") {
   verifyAuth();
 }

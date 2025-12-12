@@ -81,17 +81,14 @@ export async function communityBtnLoaded() {
       };
 
       try {
-        const response = await fetch(
-          "http://localhost/api-selenite/communities",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify(formData),
-          }
-        );
+        const response = await fetch(`${URL}?endpoint=communities`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(formData),
+        });
 
         const data = await response.json();
 

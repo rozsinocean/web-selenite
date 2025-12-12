@@ -1,28 +1,24 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
-import { state, setState } from "../../global/js/state.js";
-import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
+import getQueryParam from "../../global/js/utils/query_parameters.js";
 
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
 
-const page_is_profile = urlSegmentFromEnd(2);
-const id_user = urlSegmentFromEnd(1);
+const page_is_profile = getQueryParam("page");
+const id_user = getQueryParam("id");
 
 async function getAll() {
   const token = getCookie("authToken");
   const theme = getCookie("theme");
 
   try {
-    const response = await fetch(
-      `http://localhost/api-selenite/posts/author/${id_user}`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await fetch(`${URL}?endpoint=posts_author&id=${id_user}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
     const posts = await response.json();
 
@@ -42,7 +38,7 @@ async function getAll() {
         <div class="post flex-v" id=${post.post_id}>
           ${
             hasCommunity
-              ? `<a href="${BASE_URL}/profile/${
+              ? `<a href="${BASE_URL}?page=profile&id=${
                   post.community_id
                 }" class="info">
                 ${
@@ -52,7 +48,9 @@ async function getAll() {
                 }
                 <h3>${post.name || "Unknown"}</h3>
               </a>`
-              : `<a href="${BASE_URL}/profile/${post.author_id}" class="info">
+              : `<a href="${BASE_URL}?page=profile&id=${
+                  post.author_id
+                }" class="info">
                 ${
                   hasAvatar
                     ? `<img src="data:${post.avatar_mime};base64,${post.author_avatar}" alt="User avatar" class="small-avatar">`

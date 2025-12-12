@@ -1,9 +1,9 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
-import { urlSegmentFromEnd } from "../../global/js/utils/url_segment.js";
+import getQueryParam from "../../global/js/utils/query_parameters.js";
 import { isFollowing } from "./follow/following.js";
 import { numFollowers } from "./follow/numFollowers.js";
 
-const page_is_community = urlSegmentFromEnd(2);
+const page_is_community = getQueryParam("page");
 
 async function getUserInfo() {
   const token = getCookie("authToken");
@@ -11,10 +11,10 @@ async function getUserInfo() {
   const profile_name = document.getElementById("profile-name");
   const profile_avatar = document.getElementById("profile-avatar");
   const profile_background = document.getElementById("profile-background");
-  const id = urlSegmentFromEnd(1);
+  const id = getQueryParam("id");
 
   try {
-    const response = await fetch(`http://localhost/api-selenite/users/${id}`, {
+    const response = await fetch(`${URL}?endpoint=users&id=${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
