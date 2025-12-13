@@ -37,16 +37,17 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
                     alt="<?= $translation['base']['avatar_alt'] ?>">
                 <div class="flex-v">
                     <h2 id="profile-name"><?= $translation['base']['username'] ?></h2>
-                    <button id="follow-btn">Follow [<span id="followers-count">0</span>]</button>
+                    <button id="follow-btn"><?= $translation['profile']['follows'] ?>
+                        [<span id="followers-count">0</span>]</button>
                 </div>
             </div>
         </section>
 
         <section class="content flex-v">
             <div class="view-selector">
-                <a id="view-all"><?= $translation['home']['view_all'] ?></a>
-                <a id="view-communities"><?= $translation['home']['view_communities'] ?></a>
-                <a id="view-search"><?= $translation['home']['view_search'] ?></a>
+                <a id="view-all"><?= $translation['profile']['view_all'] ?></a>
+                <a id="view-communities"><?= $translation['profile']['view_communities'] ?></a>
+                <a id="view-search"><?= $translation['profile']['view_likes'] ?></a>
             </div>
 
             <div class="post-container">

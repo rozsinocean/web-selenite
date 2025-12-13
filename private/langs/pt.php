@@ -1,49 +1,49 @@
 <?php
 return [
     'base' => [
-        'username' => 'Desconhecido',
+        'username' => 'Utilizador',
         'avatar' => './public/global/img/avatar.svg',
-        'avatar_alt' => 'Imagem de avatar',
+        'avatar_alt' => 'Imagem de perfil',
         'background' => './public/global/img/background.svg',
         'background_alt' => 'Imagem de fundo',
         'search' => './public/global/img/search.gif',
-        'search_alt' => 'GIF de pesquisa',
+        'search_alt' => 'Animação de pesquisa',
     ],
     'login' => [
-        'page_title' => 'Iniciar sessão',
-        'title' => 'Entre na sua conta',
+        'page_title' => 'Entrar',
+        'title' => 'Aceda à sua conta',
         'subtitle' => 'Entre na Selenite e continue a sua jornada de partilha e criatividade.',
-        'email' => 'Endereço de e-mail',
-        'password' => 'Palavra-passe',
+        'email' => 'E-mail',
+        'password' => 'Senha',
         'button' => 'Entrar',
         'register_text' => 'Ainda não tem conta?',
-        'register_link' => 'Crie a sua conta aqui',
+        'register_link' => 'Crie a sua conta',
     ],
     'register' => [
         'page_title'=> 'Criar conta',
-        'title' => 'Crie a sua conta',
-        'subtitle' => 'Junte-se à comunidade Selenite e partilhe o seu talento, conhecimento e criatividade.',
+        'title' => 'Registe-se na Selenite',
+        'subtitle' => 'Junte-se à comunidade e partilhe o seu talento, conhecimento e criatividade.',
         'username' => 'Nome de utilizador',
-        'email' => 'Endereço de e-mail',
-        'password' => 'Palavra-passe',
-        'confirm_password' => 'Confirmar palavra-passe',
+        'email' => 'E-mail',
+        'password' => 'Senha',
+        'confirm_password' => 'Confirmar senha',
         'birth' => 'Data de nascimento',
-        'birth_sub' => 'Esta informação é privada e não será mostrada publicamente nem usada para personalizar o conteúdo que vê.',
+        'birth_sub' => 'Esta informação é privada e não será mostrada publicamente nem usada para personalizar o conteúdo.',
         'day' => 'Dia',
         'month' => 'Mês',
         'year' => 'Ano',
-        'button' => 'Registar-se',
+        'button' => 'Registar',
         'signin_text' => 'Já tem conta?',
-        'signin_link' => 'Inicie sessão aqui'
+        'signin_link' => 'Inicie sessão',
     ],
     'navbar' => [
         'home' => 'Início',
-        'username' => 'Desconhecido',
+        'username' => 'Utilizador',
         'conversation' => 'Mensagens',
         'notification' => 'Notificações',
         'definition' => 'Definições',
-        'add_post' => 'Criar publicação',
-        'signout' => 'Terminar sessão'
+        'add_post' => 'Nova publicação',
+        'signout' => 'Sair',
     ],
     'home' => [
         'page_title' => 'Início',
@@ -53,15 +53,16 @@ return [
     ],
     'profile' => [
         'page_title' => 'Perfil',
+        'follows' => 'Seguidores',
         'view_all' => 'Publicações',
         'view_communities' => 'Comunidades',
         'view_likes' => 'Favoritos',
     ],
     'notifications' => [
-        'page_title' => 'Notificações'
+        'page_title' => 'Notificações',
     ],
     'conversations' => [
-        'page_title' => 'Mensagens'
+        'page_title' => 'Mensagens',
     ],
     'definitions' => [
         'page_title' => 'Definições',
@@ -72,27 +73,32 @@ return [
         ],
         'theme' => [
             'title' => 'Tema',
-            'sub_title' => 'Alterne entre o modo claro e escuro como preferir.',
+            'sub_title' => 'Alterne entre modo claro e escuro.',
             'light' => 'Claro',
-            'dark' => 'Escuro'
+            'dark' => 'Escuro',
         ],
     ],
     'create_post' => [
         'exclusive_options' => [
-            '0' => 'A publicação não é exclusiva',
-            '1' => 'A publicação é exclusiva',
+            '0' => 'Publicação não exclusiva',
+            '1' => 'Publicação exclusiva',
         ],
-        'textarea' => 'Escreva aqui...',
+        'textarea' => 'Escreva algo...',
         'file_input' => 'Carregar imagem',
         'submit' => 'Publicar',
     ],
     'create_community' => [
         'exclusive_options' => [
-            '0' => 'A publicação não é exclusiva',
-            '1' => 'A publicação é exclusiva',
+            '0' => 'Comunidade pública',
+            '1' => 'Comunidade exclusiva',
         ],
-        'textarea' => 'Escreva aqui...',
+        'textarea' => 'Escreva algo...',
         'file_input' => 'Carregar imagem',
-        'submit' => 'Publicar',
+        'submit' => 'Criar',
+    ],
+    'post_visualizer' => [
+        'write' => 'Escreva um comentário...',
+        'send' => 'Enviar',
+        'no_comments' => 'Ainda sem comentários',
     ],
 ];
