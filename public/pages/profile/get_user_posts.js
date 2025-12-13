@@ -29,61 +29,47 @@ async function getAll() {
     post_container.innerHTML = "";
 
     posts.forEach((post) => {
-      const hasText = post.text && post.text.trim() !== "";
-      const hasImage = post.image && post.image.trim() !== "";
-      const hasAvatar = post.author_avatar && post.author_avatar.trim() !== "";
-      const hasCommunity = post.community_id && post.community_id.trim() !== "";
+      const template_post = document.querySelector(".post.hidden");
+      const new_post = template_post.cloneNode(true);
+      new_post.classList.remove("hidden");
+      new_post.id = post.post_id;
 
-      const postHTML = `
-        <div class="post flex-v" id=${post.post_id}>
-          ${
-            hasCommunity
-              ? `<a href="${BASE_URL}?page=profile&id=${
-                  post.community_id
-                }" class="info">
-                ${
-                  hasAvatar
-                    ? `<img src="data:${post.community_mime};base64,${post.community_avatar}" alt="Community avatar" class="small-avatar">`
-                    : `<img src="${BASE_URL}./public/global/img/avatar.svg" alt="Community avatar" class="small-avatar">`
-                }
-                <h3>${post.name || "Unknown"}</h3>
-              </a>`
-              : `<a href="${BASE_URL}?page=profile&id=${
-                  post.author_id
-                }" class="info">
-                ${
-                  hasAvatar
-                    ? `<img src="data:${post.avatar_mime};base64,${post.author_avatar}" alt="User avatar" class="small-avatar">`
-                    : `<img src="${BASE_URL}/public/global/img/avatar.svg" alt="User avatar" class="small-avatar">`
-                }
-                <h3>${post.name || "Unknown"}</h3>
-              </a>`
-          }
-          ${hasText ? `<div>${post.text}</div>` : ""}
-          ${
-            hasImage
-              ? `<img src="data:${post.mime};base64,${post.image}" alt="Post image" class="img-content">`
-              : ""
-          }
-          <div class="flex-h">
-              <a class="flex-h ${post.is_liked ? "liked" : ""}" id="like-btn">
-                  <img src="${BASE_URL}/public/global/img/${
-        theme == "dark" ? "light" : "dark"
-      }/heart.png" alt="Like icon">
-                  <div>${post.likes ? post.likes : 0}</div>
-              </a>
-              <a class="flex-h" id="comment-btn">
-                  <img src="${BASE_URL}/public/global/img/${
-        theme == "dark" ? "light" : "dark"
-      }/comment.png" alt="Comment icon">
-                  <div>${post.comments ? post.comments : 0}</div>
-              </a>
-          </div>
-        </div>
-        <div class="hr"></div>
-      `;
+      const avatar = new_post.querySelector(".small-avatar");
+      if (post.community_id) {
+        new_post.querySelector(
+          ".info"
+        ).href = `${BASE_URL}?page=profile&id=${post.community_id}`;
+        if (post.community_avatar) {
+          avatar.src = `data:${post.community_mime};base64,${post.community_avatar}`;
+        }
+      } else {
+        new_post.querySelector(
+          ".info"
+        ).href = `${BASE_URL}?page=profile&id=${post.author_id}`;
+        if (post.author_avatar) {
+          avatar.src = `data:${post.avatar_mime};base64,${post.author_avatar}`;
+        }
+      }
 
-      post_container.innerHTML += postHTML;
+      new_post.querySelector(".name").textContent = post.name || "ERROR";
+
+      new_post.querySelector(".text").textContent = post.text || "";
+
+      const img = new_post.querySelector(".img-content");
+      if (post.image) {
+        img.src = `data:${post.mime};base64,${post.image}`;
+      } else {
+        img.remove();
+      }
+
+      new_post.querySelector(".likes-count").textContent = post.likes || 0;
+      const like = new_post.querySelector(".like-btn");
+      if (post.is_liked) {
+        like.classList.add("liked");
+      }
+
+      post_container.appendChild(new_post);
+      post_container.innerHTML += `<div class="hr"></div>`;
     });
 
     post_container.innerHTML += `

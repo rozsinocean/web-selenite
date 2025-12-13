@@ -104,6 +104,11 @@ return [
         ],
         'submit' => 'Criar',
     ],
+    'post' => [
+        'avatar' => 'Imagem de perfil',
+        'text'   => 'Conteúdo da publicação',
+        'image'  => 'Imagem da publicação',
+    ],
     'post_visualizer' => [
         'write' => 'Escreva um comentário...',
         'send' => 'Enviar',

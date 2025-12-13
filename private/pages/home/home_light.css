@@ -36,26 +36,3 @@
   border: 1px solid var(--light-gray);
   border-radius: 1rem;
 }
-
-.post {
-  padding-inline: 1rem;
-}
-
-.info {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.img-content {
-  width: 100%;
-  height: initial;
-  aspect-ratio: 16 / 9;
-  border-radius: 1rem;
-}
-
-.post-container a {
-  user-select: none;
-  cursor: pointer;
-  padding: 0.5rem;
-}

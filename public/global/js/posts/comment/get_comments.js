@@ -47,6 +47,5 @@ export async function getComments(post_id) {
     }
   } catch (err) {
     console.error("Error loading communities:", err);
-    community_container.innerHTML = `<p class="align-center">Failed to load communities.</p>`;
   }
 }
