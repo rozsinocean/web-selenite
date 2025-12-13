@@ -88,12 +88,19 @@ return [
         'submit' => 'Publicar',
     ],
     'create_community' => [
-        'exclusive_options' => [
-            '0' => 'Comunidade pública',
-            '1' => 'Comunidade exclusiva',
+        'title' => 'Criar comunidade',
+        'name' => [
+            'title' => 'Nome da comunidade',
+            'description'=> 'Insira o nome da comunidade',
         ],
-        'textarea' => 'Escreva algo...',
-        'file_input' => 'Carregar imagem',
+        'avatar' => [
+            'title' => 'Imagem de perfil',
+            'description'=> 'Carregue a imagem de perfil',
+        ],
+        'background' => [
+            'title' => 'Imagem de fundo',
+            'description'=> 'Carregue a imagem de fundo',
+        ],
         'submit' => 'Criar',
     ],
     'post_visualizer' => [

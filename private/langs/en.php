@@ -88,12 +88,19 @@ return [
         'submit' => 'Publish',
     ],
     'create_community' => [
-        'exclusive_options' => [
-            '0' => 'Public community',
-            '1' => 'Exclusive community',
+        'title' => 'Create community',
+        'name' => [
+            'title' => 'Community name',
+            'description'=> 'Enter the community name',
         ],
-        'textarea' => 'Write something...',
-        'file_input' => 'Upload image',
+        'avatar' => [
+            'title' => 'Profile image',
+            'description'=> 'Upload the profile image',
+        ],
+        'background' => [
+            'title' => 'Background image',
+            'description'=> 'Upload the background image',
+        ],
         'submit' => 'Create',
     ],
     'post_visualizer' => [
