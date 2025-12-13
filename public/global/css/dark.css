@@ -71,6 +71,7 @@ input {
   color: var(--white);
 }
 
+.file-label,
 button {
   padding: 0.75rem;
   width: initial;

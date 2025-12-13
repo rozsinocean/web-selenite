@@ -18,10 +18,15 @@
     </div>
     <textarea id="write-post" name="write_post" rows="4" cols="50"
         placeholder="<?= $translation['create_post']['textarea'] ?>"></textarea>
+
     <div class="hr"></div>
+
     <div class="create-post-footer">
-        <input id="file-post" name="file_post" type="file" accept=".jpg,.png"
-            placeholder="<?= $translation['create_post']['file_input'] ?>">
+        <div>
+            <input id="file-post" name="file_post" type="file" accept=".jpg,.png" />
+            <label for="file-post" class="file-label"><?= $translation['create_post']['file_input'] ?></label>
+        </div>
+
         <button id="submit-post">
             <?= $translation['create_post']['submit'] ?>
         </button>

@@ -12,6 +12,7 @@
   box-shadow: 0 0 1.5rem var(--black);
   background-color: var(--dark-dark-gray);
   transition: 0.3s ease-in-out;
+  color: var(--light-dark-gray);
 }
 
 #write-community {
@@ -20,10 +21,9 @@
   resize: none;
 }
 
-#file-community {
-  background-color: transparent;
-  color: var(--white);
-  border: 0;
+#community-avatar,
+#community-background {
+  display: none !important;
 }
 
 #submit-community {
@@ -33,6 +33,7 @@
 .create-community-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 1rem;
   gap: 2rem;
   padding-bottom: 0;

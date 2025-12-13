@@ -89,6 +89,7 @@ return [
     ],
     'create_community' => [
         'title' => 'Criar comunidade',
+        'description' => 'Aqui pode criar as suas comunidades',
         'name' => [
             'title' => 'Nome da comunidade',
             'description'=> 'Insira o nome da comunidade',
