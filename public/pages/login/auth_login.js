@@ -8,8 +8,6 @@ form.addEventListener("submit", async (e) => {
     password: form.password.value,
   };
 
-  console.log(formData);
-
   try {
     const response = await fetch(`${URL}?endpoint=auth_login`, {
       method: "POST",
