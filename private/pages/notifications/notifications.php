@@ -28,17 +28,17 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
         <section class="header"><?= $translation['notifications']['page_title'] ?></section>
 
         <section class="content flex-v">
-            <div class="info-container">
-                <?php for ($j = 0; $j < 5; $j++) { ?>
-                <div class="flex-h">
-                    <div>
-                        <h4>title</h4>
-                        <p>text</p>
+            <div class="notification-container">
+                <template id="notification-template">
+                    <div class="flex-h notification">
+                        <div>
+                            <h4></h4>
+                            <p></p>
+                        </div>
+                        <h5 class="time"></h5>
                     </div>
-                    <div>time</div>
-                </div>
-                <div class="hr"></div>
-                <?php }?>
+                    <div class="hr"></div>
+                </template>
             </div>
         </section>
     </main>
