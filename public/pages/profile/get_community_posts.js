@@ -31,7 +31,7 @@ async function getAll() {
     }
 
     post_container.innerHTML = "";
-    console.log(posts);
+
     posts.forEach((post) => {
       const template_post = document.querySelector(".post.hidden");
       const new_post = template_post.cloneNode(true);
