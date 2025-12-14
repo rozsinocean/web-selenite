@@ -35,16 +35,16 @@ async function getAll() {
       if (post.community_id) {
         new_post.querySelector(
           ".info"
-        ).href = `${BASE_URL}?page=profile&id=${post.community_id}`;
-        if (post.community_avatar) {
-          avatar.src = `data:${post.community_mime};base64,${post.community_avatar}`;
+        ).href = `${BASE_URL}?page=community&id=${post.community_id}`;
+        if (post.avatar) {
+          avatar.src = `data:${post.avatar_mime};base64,${post.avatar}`;
         }
       } else {
         new_post.querySelector(
           ".info"
         ).href = `${BASE_URL}?page=profile&id=${post.author_id}`;
-        if (post.author_avatar) {
-          avatar.src = `data:${post.avatar_mime};base64,${post.author_avatar}`;
+        if (post.avatar) {
+          avatar.src = `data:${post.avatar_mime};base64,${post.avatar}`;
         }
       }
 

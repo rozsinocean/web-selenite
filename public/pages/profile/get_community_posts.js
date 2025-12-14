@@ -31,7 +31,7 @@ async function getAll() {
     }
 
     post_container.innerHTML = "";
-
+    console.log(posts);
     posts.forEach((post) => {
       const template_post = document.querySelector(".post.hidden");
       const new_post = template_post.cloneNode(true);
@@ -42,16 +42,9 @@ async function getAll() {
       if (post.community_id) {
         new_post.querySelector(
           ".info"
-        ).href = `${BASE_URL}?page=profile&id=${post.community_id}`;
-        if (post.community_avatar) {
-          avatar.src = `data:${post.community_mime};base64,${post.community_avatar}`;
-        }
-      } else {
-        new_post.querySelector(
-          ".info"
-        ).href = `${BASE_URL}?page=profile&id=${post.author_id}`;
-        if (post.author_avatar) {
-          avatar.src = `data:${post.avatar_mime};base64,${post.author_avatar}`;
+        ).href = `${BASE_URL}?page=community&id=${post.community_id}`;
+        if (post.avatar) {
+          avatar.src = `data:${post.avatar_mime};base64,${post.avatar}`;
         }
       }
 
