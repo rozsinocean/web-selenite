@@ -13,14 +13,13 @@ if (current_page == "community") {
     if (follow_btn.classList.contains("following")) {
       try {
         const response = await fetch(
-          `${URL}?endpoint=community_members&id=${id}`,
+          `${URL}?endpoint=community_members&id=${id}&method=DELETE`,
           {
-            method: "DELETE",
+            method: "GET",
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${token}`,
             },
-            body: JSON.stringify(),
           }
         );
 
@@ -40,7 +39,7 @@ if (current_page == "community") {
     } else {
       try {
         const response = await fetch(
-          `${URL}?endpoint=community_members&id=${id}`,
+          `${URL}?endpoint=community_members&id=${id}&method=POST`,
           {
             method: "POST",
             headers: {

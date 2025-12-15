@@ -55,7 +55,7 @@ if (submit_post) {
     };
 
     try {
-      const response = await fetch(`${URL}?endpoint=posts`, {
+      const response = await fetch(`${URL}?endpoint=posts&method=POST`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

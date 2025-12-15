@@ -14,13 +14,16 @@ async function getCommunityInfo() {
   const id = getQueryParam("id");
 
   try {
-    const response = await fetch(`${URL}?endpoint=communities&id=${id}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await fetch(
+      `${URL}?endpoint=communities&id=${id}&method=GET`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     const data = await response.json();
 

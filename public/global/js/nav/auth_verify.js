@@ -9,7 +9,7 @@ async function verifyAuth() {
   const token = getCookie("authToken");
 
   try {
-    const response = await fetch(`${URL}?endpoint=auth_verify`, {
+    const response = await fetch(`${URL}?endpoint=auth_verify&method=GET`, {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,

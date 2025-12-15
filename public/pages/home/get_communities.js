@@ -8,7 +8,7 @@ async function getCommunities() {
   const token = getCookie("authToken");
 
   try {
-    const response = await fetch(`${URL}?endpoint=communities`, {
+    const response = await fetch(`${URL}?endpoint=communities&method=GET`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

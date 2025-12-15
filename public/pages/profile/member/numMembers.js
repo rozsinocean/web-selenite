@@ -8,9 +8,9 @@ export async function numMembers() {
 
   try {
     const response = await fetch(
-      `${URL}?endpoint=community_members_count&id=${id}`,
+      `${URL}?endpoint=community_members_count&id=${id}&method=GET`,
       {
-        method: "DELETE",
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,

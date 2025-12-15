@@ -9,7 +9,7 @@ async function getAll() {
   const theme = getCookie("theme");
 
   try {
-    const response = await fetch(`${URL}?endpoint=posts`, {
+    const response = await fetch(`${URL}?endpoint=posts&method=GET`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

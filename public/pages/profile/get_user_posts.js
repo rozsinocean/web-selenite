@@ -12,13 +12,16 @@ async function getAll() {
   const theme = getCookie("theme");
 
   try {
-    const response = await fetch(`${URL}?endpoint=posts_author&id=${id_user}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await fetch(
+      `${URL}?endpoint=posts_author&id=${id_user}&method=GET`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     const posts = await response.json();
 

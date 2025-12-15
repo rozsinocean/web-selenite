@@ -15,7 +15,7 @@ if (send_comment) {
     };
 
     try {
-      const response = await fetch(`${URL}?endpoint=comments`, {
+      const response = await fetch(`${URL}?endpoint=comments&method=POST`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

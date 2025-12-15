@@ -10,7 +10,7 @@ async function getCommunities(user_id) {
 
   try {
     const response = await fetch(
-      `${URL}?endpoint=communities_user&id=${user_id}`,
+      `${URL}?endpoint=communities_user&id=${user_id}&method=GET`,
       {
         method: "GET",
         headers: {

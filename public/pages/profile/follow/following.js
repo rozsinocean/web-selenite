@@ -7,14 +7,16 @@ export async function isFollowing() {
   const id = getQueryParam("id");
 
   try {
-    const response = await fetch(`${URL}?endpoint=follows_check&id=${id}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(),
-    });
+    const response = await fetch(
+      `${URL}?endpoint=follows_check&id=${id}&method=GET`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     const value = await response.json();
 

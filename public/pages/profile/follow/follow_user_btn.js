@@ -12,14 +12,17 @@ if (current_page == "profile") {
 
     if (follow_btn.classList.contains("following")) {
       try {
-        const response = await fetch(`${URL}?endpoint=follows&id=${id}`, {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(),
-        });
+        const response = await fetch(
+          `${URL}?endpoint=follows&id=${id}&method=DELETE`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(),
+          }
+        );
 
         const data = await response.json();
 
@@ -36,14 +39,17 @@ if (current_page == "profile") {
       }
     } else {
       try {
-        const response = await fetch(`${URL}?endpoint=follows&id=${id}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(),
-        });
+        const response = await fetch(
+          `${URL}?endpoint=follows&id=${id}&method=POST`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(),
+          }
+        );
 
         const data = await response.json();
 

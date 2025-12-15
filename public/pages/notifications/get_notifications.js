@@ -3,7 +3,7 @@ import getCookie from "./../../global/js/utils/read_cookie.js";
 async function getAll() {
   const token = getCookie("authToken");
   try {
-    const response = await fetch(`${URL}?endpoint=notifications`, {
+    const response = await fetch(`${URL}?endpoint=notifications&method=GET`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

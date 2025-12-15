@@ -14,7 +14,7 @@ async function getAll() {
 
   try {
     const response = await fetch(
-      `${URL}?endpoint=posts_community&id=${id_community}`,
+      `${URL}?endpoint=posts_community&id=${id_community}&method=GET`,
       {
         method: "GET",
         headers: {

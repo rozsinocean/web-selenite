@@ -14,7 +14,7 @@ async function getUserInfo() {
   const id = getQueryParam("id");
 
   try {
-    const response = await fetch(`${URL}?endpoint=users&id=${id}`, {
+    const response = await fetch(`${URL}?endpoint=users&id=${id}&method=GET`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
