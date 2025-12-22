@@ -62,3 +62,11 @@
 .following {
   background-color: var(--accent-color);
 }
+
+.content {
+  padding: 0;
+}
+
+.bottom {
+  padding: 1rem;
+}

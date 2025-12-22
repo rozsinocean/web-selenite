@@ -18,7 +18,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
     <link rel="stylesheet" id="base-theme"
         href="<?= $base ?>/private/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/<?= pathinfo(__FILE__, PATHINFO_FILENAME) . "_" . htmlspecialchars($theme) ?>.css" />
     <link rel="stylesheet" id="base-theme"
-        href="<?= $base ?>/private/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/header.css" />
+        href="<?= $base ?>/private/pages/<?= pathinfo(__FILE__, PATHINFO_FILENAME) ?>/banner.css" />
 </head>
 
 
@@ -30,31 +30,35 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
     <?php require_once "./private/components/create_community/create_community.php"; ?>
 
     <main>
-        <section class="header">
-            <img id="profile-background" src="<?= $base . $translation['base']['background'] ?>"
-                alt="<?= $translation['base']['background_alt'] ?>">
-            <div class="flex-h">
-                <img id="profile-avatar" src="<?= $base . $translation['base']['avatar'] ?>"
-                    alt="<?= $translation['base']['avatar_alt'] ?>">
-                <div class="flex-v">
-                    <h2 id="profile-name"><?= $translation['base']['username'] ?></h2>
-                    <button id="follow-btn"><?= $translation['profile']['follows'] ?>
-                        [<span id="followers-count">0</span>]</button>
-                </div>
-            </div>
-        </section>
+        <section class="header" id="name-profile">NOME</section>
 
         <section class="content flex-v">
-            <div class="view-selector">
-                <a id="view-all"><?= $translation['profile']['view_all'] ?></a>
-                <a id="view-communities"><?= $translation['profile']['view_communities'] ?></a>
-                <a id="view-search"><?= $translation['profile']['view_likes'] ?></a>
-            </div>
+            <section class="banner">
+                <img id="profile-background" src="<?= $base . $translation['base']['background'] ?>"
+                    alt="<?= $translation['base']['background_alt'] ?>">
+                <div class="flex-h">
+                    <img id="profile-avatar" src="<?= $base . $translation['base']['avatar'] ?>"
+                        alt="<?= $translation['base']['avatar_alt'] ?>">
+                    <div class="flex-v">
+                        <h2 id="profile-name"><?= $translation['base']['username'] ?></h2>
+                        <button id="follow-btn"><?= $translation['profile']['follows'] ?>
+                            [<span id="followers-count">0</span>]</button>
+                    </div>
+                </div>
+            </section>
 
-            <div class="post-container">
-                <img class="align-center" src="<?= $base . $translation['base']['search'] ?>"
-                    alt="<?= $translation['base']['search_alt'] ?>" width="40">
-            </div>
+            <section class="bottom">
+                <div class="view-selector">
+                    <a id="view-all"><?= $translation['profile']['view_all'] ?></a>
+                    <a id="view-communities"><?= $translation['profile']['view_communities'] ?></a>
+                    <a id="view-search"><?= $translation['profile']['view_likes'] ?></a>
+                </div>
+
+                <div class="post-container">
+                    <img class="align-center" src="<?= $base . $translation['base']['search'] ?>"
+                        alt="<?= $translation['base']['search_alt'] ?>" width="40">
+                </div>
+            </section>
         </section>
     </main>
 </body>
