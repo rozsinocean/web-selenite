@@ -8,6 +8,7 @@ const page_is_community = getQueryParam("page");
 async function getUserInfo() {
   const token = getCookie("authToken");
 
+  const header_name = document.getElementById("header-name");
   const profile_name = document.getElementById("profile-name");
   const profile_avatar = document.getElementById("profile-avatar");
   const profile_background = document.getElementById("profile-background");
@@ -28,6 +29,7 @@ async function getUserInfo() {
       throw new Error(posts.error || "Failed to fetch posts");
     }
 
+    header_name.innerHTML = data.name;
     profile_name.innerHTML = data.name;
 
     if (data.avatar) {

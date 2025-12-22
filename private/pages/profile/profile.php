@@ -30,7 +30,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
     <?php require_once "./private/components/create_community/create_community.php"; ?>
 
     <main>
-        <section class="header" id="name-profile">NOME</section>
+        <section class="header" id="header-name">NOME</section>
 
         <section class="content flex-v">
             <section class="banner">
