@@ -73,6 +73,20 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
                 </div>
                 <div class="hr"></div>
+                <div class="flex-h hidden">
+                    <div>
+                        <h4><?= $translation['definitions']['theme']['title'] ?></h4>
+                        <p><?= $translation['definitions']['theme']['sub_title'] ?></p>
+                    </div>
+                    <div class="flex-h">
+                        <div>
+                            <input class="hidden" id="file-avatar" name="file_avatar" type="file" accept=".jpg,.png" />
+                            <label for="file-avatar"
+                                class="file-label"><?= $translation['create_post']['file_input'] ?></label>
+                        </div>
+                        <button id="change-avatar">-></button>
+                    </div>
+                </div>
             </div>
         </section>
     </main>

@@ -4,6 +4,8 @@ import getCookie from "../utils/read_cookie.js";
 const username = document.getElementById("username");
 const avatar = document.getElementById("avatar");
 const profile_link = document.getElementById("profile-link");
+const username_create = document.getElementById("username-create");
+const avatar_create = document.getElementById("avatar-create");
 
 async function verifyAuth() {
   const token = getCookie("authToken");
@@ -24,6 +26,9 @@ async function verifyAuth() {
     username.textContent = data.name;
     if (data.avatar) avatar.src = data.avatar;
     profile_link.href = profile_link.href + `?page=profile&id=${data.user_id}`;
+
+    username_create.textContent = data.name;
+    if (data.avatar) avatar_create.src = data.avatar;
   } catch (err) {
     console.error(err);
     window.location.href = `${BASE_URL}?page=login`;

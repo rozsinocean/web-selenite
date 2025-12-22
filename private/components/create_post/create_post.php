@@ -1,8 +1,9 @@
 <form id="create-post-form" class="hidden">
     <div class="create-post-header">
         <div class="flex-h">
-            <img src="<?= $base . $translation['base']['avatar'] ?>" alt="<?= $translation['base']['avatar_alt'] ?>">
-            <h3><?= $translation['base']['username'] ?></h3>
+            <img id="avatar-create" src="<?= $base . $translation['base']['avatar'] ?>"
+                alt="<?= $translation['base']['avatar_alt'] ?>">
+            <h3 id="username-create"><?= $translation['base']['username'] ?></h3>
         </div>
         <div class="flex-h">
             <select name="exclusive" id="exclusive">
