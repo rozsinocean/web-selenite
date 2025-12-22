@@ -2,11 +2,11 @@
 return [
     'base' => [
         'username' => 'Utilizador',
-        'avatar' => './public/global/img/avatar.svg',
+        'avatar' => '/public/global/img/avatar.svg',
         'avatar_alt' => 'Imagem de perfil',
-        'background' => './public/global/img/background.svg',
+        'background' => '/public/global/img/background.svg',
         'background_alt' => 'Imagem de fundo',
-        'search' => './public/global/img/search.gif',
+        'search' => '/public/global/img/search.gif',
         'search_alt' => 'Animação de pesquisa',
     ],
     'login' => [
