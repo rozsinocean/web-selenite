@@ -33,13 +33,15 @@ export async function getComments(post_id) {
         const commentHTML = `
             <div class="hr"></div>
             <div class="comment" id=${comment.post_id}>
-                <a href="${BASE_URL}/profile/${comment.user_id}" class="info">
+                <a href="${BASE_URL}/?page=profile&id=${
+          comment.user_id
+        }" class="info">
                     ${
                       hasAvatar
                         ? `<img src="data:${comment.avatar_mime};base64,${comment.author_avatar}" alt="User avatar" class="small-avatar">`
                         : `<img src="${BASE_URL}/public/global/img/avatar.svg" alt="User avatar" class="small-avatar">`
                     }
-                    <h3>${comment.name || "failed to get username"}</h3>
+                    <h4>${comment.name || "failed to get username"}</h4>
                 </a>
                 <div>${comment.text || "failed to get comment"}</div>
             </div>
