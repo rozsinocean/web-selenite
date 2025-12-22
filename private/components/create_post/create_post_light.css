@@ -1,5 +1,5 @@
 #create-post-form {
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -12,6 +12,7 @@
   box-shadow: 0 0 1.5rem var(--light-dark-gray);
   background-color: var(--light-light-gray);
   transition: 0.3s ease-in-out;
+  z-index: 10;
 }
 
 #write-post {
