@@ -6,6 +6,7 @@
   padding-inline: 1rem;
   width: 100%;
   max-width: 35rem;
+  height: min-content;
   display: flex;
   justify-content: space-between;
   background-color: var(--white);
@@ -68,5 +69,11 @@
 }
 
 .bottom {
+  width: 100%;
+  flex: 1;
   padding: 1rem;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  grid-template-rows: auto 1fr;
 }
