@@ -64,6 +64,9 @@ async function getAll() {
         like.classList.add("liked");
       }
 
+      new_post.querySelector(".comments-count").textContent =
+        post.comments || 0;
+
       post_container.appendChild(new_post);
       post_container.innerHTML += `<div class="hr"></div>`;
     });
