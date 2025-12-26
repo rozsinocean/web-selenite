@@ -28,7 +28,7 @@ export async function getComments(post_id) {
       comments_section.innerHTML = "";
 
       comments.forEach((comment) => {
-        const hasAvatar = comment.avatar && community.avatar.trim() !== "";
+        const hasAvatar = comment.avatar && comment.avatar.trim() !== "";
 
         const commentHTML = `
             <div class="hr"></div>
@@ -38,7 +38,7 @@ export async function getComments(post_id) {
         }" class="info">
                     ${
                       hasAvatar
-                        ? `<img src="data:${comment.avatar_mime};base64,${comment.author_avatar}" alt="User avatar" class="small-avatar">`
+                        ? `<img src="data:${comment.avatar_mime};base64,${comment.avatar}" alt="User avatar" class="small-avatar">`
                         : `<img src="${BASE_URL}/public/global/img/avatar.svg" alt="User avatar" class="small-avatar">`
                     }
                     <h4>${comment.name || "failed to get username"}</h4>
