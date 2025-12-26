@@ -37,8 +37,8 @@ if (change_avatar_btn) {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
-          body: JSON.stringify(formData),
         },
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
@@ -46,8 +46,6 @@ if (change_avatar_btn) {
       if (!response.ok) {
         throw new Error(posts.error || "Failed to fetch notifications");
       }
-
-      console.log(data);
     } catch (err) {
       console.error("Error loading posts:", err);
     }

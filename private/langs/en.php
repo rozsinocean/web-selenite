@@ -66,26 +66,36 @@ return [
     ],
     'definitions' => [
         'page_title' => 'Settings',
+        'profile' => 'Profile changes',
         'language' => [
             'name' => 'English',
             'title' => 'Language',
-            'sub_title' => 'Choose the application language.',
+            'sub_title' => 'Select the application language.',
         ],
         'theme' => [
             'title' => 'Theme',
-            'sub_title' => 'Switch between light and dark mode.',
+            'sub_title' => 'Choose between light or dark mode.',
             'light' => 'Light',
             'dark' => 'Dark',
         ],
-    ],
-    'create_post' => [
-        'exclusive_options' => [
-            '0' => 'Non-exclusive post',
-            '1' => 'Exclusive post',
+        'name' => [
+            'title' => 'Change name',
+            'sub_title' => 'Update your profile name.',
+            'input' => 'Type here...',
+            'send' => 'Save'
         ],
-        'textarea' => 'Write something...',
-        'file_input' => 'Upload image',
-        'submit' => 'Publish',
+        'avatar' => [
+            'title' => 'Change avatar',
+            'sub_title' => 'Update your avatar image.',
+            'input' => 'Select image',
+            'send' => 'Save'
+        ],
+        'background' => [
+            'title' => 'Change background',
+            'sub_title' => 'Update your profile background image.',
+            'input' => 'Select image',
+            'send' => 'Save'
+        ]
     ],
     'create_community' => [
         'title' => 'Create community',

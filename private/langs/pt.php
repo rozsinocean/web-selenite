@@ -66,17 +66,36 @@ return [
     ],
     'definitions' => [
         'page_title' => 'Definições',
+        'profile' => 'Alterações no perfil',
         'language' => [
             'name' => 'Português',
             'title' => 'Idioma',
-            'sub_title' => 'Escolha o idioma da aplicação.',
+            'sub_title' => 'Selecione o idioma da aplicação.',
         ],
         'theme' => [
             'title' => 'Tema',
-            'sub_title' => 'Alterne entre modo claro e escuro.',
+            'sub_title' => 'Escolha entre o modo claro ou escuro.',
             'light' => 'Claro',
             'dark' => 'Escuro',
         ],
+        'name' => [
+            'title' => 'Alterar nome',
+            'sub_title' => 'Atualize o nome do seu perfil.',
+            'input' => 'Escreva aqui...',
+            'send' => 'Guardar'
+        ],
+        'avatar' => [
+            'title' => 'Alterar avatar',
+            'sub_title' => 'Atualize a imagem do seu avatar.',
+            'input' => 'Selecionar imagem',
+            'send' => 'Guardar'
+        ],
+        'background' => [
+            'title' => 'Alterar fundo',
+            'sub_title' => 'Atualize a imagem de fundo do seu perfil.',
+            'input' => 'Selecionar imagem',
+            'send' => 'Guardar'
+        ]
     ],
     'create_post' => [
         'exclusive_options' => [

@@ -69,24 +69,64 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
                         <option value="<?= $code ?>" <?= ($lang === $code) ? 'selected' : '' ?>><?= $name ?></option>
                         <?php endforeach; ?>
                     </select>
+                </div>
 
-
+                <div class="hr"></div>
+                <div>
+                    <h4><?= $translation['definitions']['profile'] ?></h4>
                 </div>
                 <div class="hr"></div>
-                <div class="flex-h hidden">
+
+                <div class="flex-h">
                     <div>
-                        <h4><?= $translation['definitions']['theme']['title'] ?></h4>
-                        <p><?= $translation['definitions']['theme']['sub_title'] ?></p>
+                        <h4><?= $translation['definitions']['name']['title'] ?></h4>
+                        <p><?= $translation['definitions']['name']['sub_title'] ?></p>
+                    </div>
+                    <div class="flex-h">
+                        <div>
+                            <input id="input-name" name="input_name" type="text"
+                                placeholder="<?= $translation['definitions']['name']['input'] ?>" />
+                        </div>
+                        <button id="change-name"><?= $translation['definitions']['name']['send'] ?></button>
+                    </div>
+                </div>
+
+                <div class="hr"></div>
+
+                <div class="flex-h">
+                    <div>
+                        <h4><?= $translation['definitions']['avatar']['title'] ?></h4>
+                        <p><?= $translation['definitions']['avatar']['sub_title'] ?></p>
                     </div>
                     <div class="flex-h">
                         <div>
                             <input class="hidden" id="file-avatar" name="file_avatar" type="file" accept=".jpg,.png" />
                             <label for="file-avatar"
-                                class="file-label"><?= $translation['create_post']['file_input'] ?></label>
+                                class="file-label"><?= $translation['definitions']['avatar']['input'] ?></label>
                         </div>
-                        <button id="change-avatar">-></button>
+                        <button id="change-avatar"><?= $translation['definitions']['avatar']['send'] ?></button>
                     </div>
                 </div>
+
+                <div class="hr"></div>
+
+                <div class="flex-h">
+                    <div>
+                        <h4><?= $translation['definitions']['background']['title'] ?></h4>
+                        <p><?= $translation['definitions']['background']['sub_title'] ?></p>
+                    </div>
+                    <div class="flex-h">
+                        <div>
+                            <input class="hidden" id="file-background" name="file_background" type="file"
+                                accept=".jpg,.png" />
+                            <label for="file-background"
+                                class="file-label"><?= $translation['definitions']['background']['input'] ?></label>
+                        </div>
+                        <button id="change-background"><?= $translation['definitions']['background']['send'] ?></button>
+                    </div>
+                </div>
+
+                <div class="hr"></div>
             </div>
         </section>
     </main>

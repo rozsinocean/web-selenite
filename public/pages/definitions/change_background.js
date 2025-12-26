@@ -1,0 +1,53 @@
+import getCookie from "../../global/js/utils/read_cookie.js";
+import { encodeImageFileAsBase64 } from "../../global/js/utils/encodeBase64.js";
+
+const change_background_btn = document.getElementById("change-background");
+
+if (change_background_btn) {
+  change_background_btn.addEventListener("click", async () => {
+    const token = getCookie("authToken");
+
+    const image_background = document.getElementById("file-background");
+    const image = image_background.files[0];
+
+    let imageData = null;
+    let mimeType = null;
+
+    if (image) {
+      const { base64, mime } = await encodeImageFileAsBase64(image);
+      if (!base64) {
+        throw new Error("File is bigger than 500kb");
+      }
+      imageData = base64;
+      mimeType = mime;
+    }
+
+    if (!image) {
+      throw new Error("Cannot find the image file.");
+    }
+
+    const formData = {
+      background: imageData,
+      background_mime: mimeType,
+    };
+
+    try {
+      const response = await fetch(`${URL}?endpoint=users&method=PUT`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(posts.error || "Failed to fetch notifications");
+      }
+    } catch (err) {
+      console.error("Error loading posts:", err);
+    }
+  });
+}

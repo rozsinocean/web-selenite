@@ -24,11 +24,13 @@ async function verifyAuth() {
     }
 
     username.textContent = data.name;
-    if (data.avatar) avatar.src = data.avatar;
+    if (data.avatar)
+      avatar.src = `data:${data.avatar_mime};base64,${data.avatar}`;
     profile_link.href = profile_link.href + `?page=profile&id=${data.user_id}`;
 
     username_create.textContent = data.name;
-    if (data.avatar) avatar_create.src = data.avatar;
+    if (data.avatar)
+      avatar_create.src = `data:${data.avatar_mime};base64,${data.avatar}`;
   } catch (err) {
     console.error(err);
     window.location.href = `${BASE_URL}?page=login`;
