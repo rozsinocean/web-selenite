@@ -13,8 +13,24 @@
 
 .info_container > div {
   padding-inline: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   justify-content: space-between;
   align-items: center;
+}
+
+.info_container > div > label,
+.info_container > div > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .info_container > div > label {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 hr {

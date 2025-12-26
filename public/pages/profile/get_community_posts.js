@@ -1,6 +1,7 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { state, setState } from "../../global/js/state.js";
 import getQueryParam from "../../global/js/utils/query_parameters.js";
+import { warning_err } from "../../global/js/warnings.js";
 
 const view_all = document.getElementById("view-all");
 const post_container = document.querySelector(".post-container");
@@ -79,7 +80,7 @@ async function getAll() {
         `;
   } catch (err) {
     console.error("Error loading posts:", err);
-    post_container.innerHTML = `<p class="align-center">Failed to load posts.</p>`;
+    warning_err(TRANSLATION.warnings.profile.follow.community_posts);
   }
 }
 

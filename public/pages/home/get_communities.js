@@ -1,5 +1,6 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { state, setState } from "../../global/js/state.js";
+import { warning_err } from "../../global/js/warnings.js";
 
 const view_communities = document.getElementById("view-communities");
 const community_container = document.querySelector(".post-container");
@@ -50,7 +51,7 @@ async function getCommunities() {
     });
   } catch (err) {
     console.error("Error loading communities:", err);
-    community_container.innerHTML = `<p class="align-center">Failed to load communities.</p>`;
+    warning_err(TRANSLATION.warnings.home.get_communities);
   }
 }
 

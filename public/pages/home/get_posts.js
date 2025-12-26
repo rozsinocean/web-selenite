@@ -1,4 +1,5 @@
 import { state, setState } from "../../global/js/state.js";
+import { warning_err } from "../../global/js/warnings.js";
 import getCookie from "./../../global/js/utils/read_cookie.js";
 
 const view_all = document.getElementById("view-all");
@@ -79,7 +80,7 @@ async function getAll() {
     `;
   } catch (err) {
     console.error("Error loading posts:", err);
-    post_container.innerHTML = `<p class="align-center">Failed to load posts.</p>`;
+    warning_err(TRANSLATION.warnings.home.get_posts);
   }
 }
 

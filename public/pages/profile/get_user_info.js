@@ -2,6 +2,7 @@ import getCookie from "../../global/js/utils/read_cookie.js";
 import getQueryParam from "../../global/js/utils/query_parameters.js";
 import { isFollowing } from "./follow/following.js";
 import { numFollowers } from "./follow/numFollowers.js";
+import { warning_err } from "../../global/js/warnings.js";
 
 const page_is_community = getQueryParam("page");
 
@@ -48,6 +49,7 @@ async function getUserInfo() {
     );
   } catch (err) {
     console.error("Error loading profile:", err);
+    warning_err(TRANSLATION.warnings.profile.follow.user_info);
   }
 }
 

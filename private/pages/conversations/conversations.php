@@ -23,6 +23,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 <body>
     <?php require_once "./private/components/create_post/create_post.php"; ?>
     <?php require_once "./private/components/navbar/navbar.php"; ?>
+    <?php require_once "./private/components/warning/warning.php"; ?>
 
     <main>
         <section class="header"><?= $translation['conversations']['page_title'] ?></section>
@@ -47,6 +48,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 <script>
 const BASE_URL = "<?= $base ?>";
 const URL = "<?= URL ?>";
+const TRANSLATION = <?php echo json_encode($translation); ?>;
 </script>
 
 <script type="module" src="<?= $base ?>/public/global/js/main.js"></script>

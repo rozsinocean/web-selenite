@@ -1,3 +1,5 @@
+import { warning_err } from "../../global/js/warnings";
+
 const form = document.getElementById("login-form");
 
 form.addEventListener("submit", async (e) => {
@@ -27,5 +29,6 @@ form.addEventListener("submit", async (e) => {
     window.location.href = `${BASE_URL}/`;
   } catch (err) {
     console.error(err);
+    warning_err(TRANSLATION.warnings.auth.follow.login);
   }
 });

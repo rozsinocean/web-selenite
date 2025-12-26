@@ -1,5 +1,6 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { encodeImageFileAsBase64 } from "../../global/js/utils/encodeBase64.js";
+import { warning_err } from "../../global/js/warnings.js";
 
 const change_background_btn = document.getElementById("change-background");
 
@@ -48,6 +49,7 @@ if (change_background_btn) {
       }
     } catch (err) {
       console.error("Error loading posts:", err);
+      warning_err(TRANSLATION.warnings.definitions.background);
     }
   });
 }

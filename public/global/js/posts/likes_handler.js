@@ -1,4 +1,5 @@
 import getCookie from "../utils/read_cookie.js";
+import { warning_err } from "../warnings.js";
 
 document.addEventListener("click", async (e) => {
   if (e.target && e.target.id.startsWith("like-btn")) {
@@ -47,6 +48,7 @@ document.addEventListener("click", async (e) => {
       }
     } catch (err) {
       console.error("Network error:", err);
+      warning_err(TRANSLATION.warnings.comment.likes_handler);
     }
   }
 });

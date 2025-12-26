@@ -1,5 +1,6 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
 import { encodeImageFileAsBase64 } from "../../global/js/utils/encodeBase64.js";
+import { warning_err } from "../../global/js/warnings.js";
 
 export async function communityBtnLoaded() {
   const create_community_form = document.getElementById(
@@ -102,6 +103,7 @@ export async function communityBtnLoaded() {
         console.log(data);
       } catch (err) {
         console.error("Network error:", err);
+        warning_err(TRANSLATION.warnings.profile.follow.create_community);
       }
     });
   }

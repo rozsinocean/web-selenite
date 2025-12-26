@@ -133,4 +133,46 @@ return [
         'send' => 'Enviar',
         'no_comments' => 'Ainda sem comentários',
     ],
+    'warnings' => [
+        'auth' => [
+            'login' => 'Não foi possível iniciar sessão.',
+            'logout' => 'Não foi possível terminar sessão.',
+            'verify' => 'Não foi possível verificar a autenticação.',
+            'register' => 'Não foi possível enviar os dados de registo.',
+        ],
+        'post' => [
+            'create' => 'Não foi possível criar a publicação.',
+        ],
+        'comment' => [
+            'create' => 'Não foi possível criar o comentário.',
+            'get' => 'Não foi possível obter os comentários.',
+            'likes_handler' => 'Não foi possível processar os gostos da publicação.',
+        ],
+        'definitions' => [
+            'name' => 'Não foi possível alterar o nome.',
+            'avatar' => 'Não foi possível alterar o avatar.',
+            'background' => 'Não foi possível alterar o fundo.',
+            'main' => 'Não foi possível carregar as definições.',
+        ],
+        'home' => [
+            'get_communities' => 'Não foi possível obter as comunidades.',
+            'get_posts' => 'Não foi possível carregar a página inicial.',
+        ],
+        'notifications' => [
+            'get' => 'Não foi possível carregar as notificações.',
+        ],
+        'profile' => [
+            'user_info' => 'Não foi possível obter as informações do utilizador.',
+            'user_posts' => 'Não foi possível obter as publicações do utilizador.',
+            'community_info' => 'Não foi possível obter as informações da comunidade.',
+            'community_posts' => 'Não foi possível obter as publicações da comunidade.',
+            'create_community' => 'Não foi possível criar a comunidade.',
+            'membership' => 'Não foi possível verificar a adesão à comunidade.',
+            'members' => 'Não foi possível obter os membros da comunidade.',
+            'follow' => [
+                'to_follow' => 'Não foi possível seguir o perfil ou comunidade.',
+                'following' => 'Não foi possível verificar se você segue o perfil ou comunidade.',
+                'num_follow' => 'Não foi possível obter o número de seguidores.', ],
+        ],
+    ],
 ];

@@ -1,5 +1,6 @@
 import getCookie from "../../../global/js/utils/read_cookie.js";
 import getQueryParam from "../../../global/js/utils/query_parameters.js";
+import { warning_err } from "../../../global/js/warnings.js";
 const follow_btn = document.getElementById("follow-btn");
 
 export async function isMember() {
@@ -30,5 +31,6 @@ export async function isMember() {
     }
   } catch (err) {
     console.error("Error loading data:", err);
+    warning_err(TRANSLATION.warnings.profile.follow.following);
   }
 }

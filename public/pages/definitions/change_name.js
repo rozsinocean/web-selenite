@@ -1,4 +1,5 @@
 import getCookie from "../../global/js/utils/read_cookie.js";
+import { warning_err } from "../../global/js/warnings.js";
 
 const change_name_btn = document.getElementById("change-name");
 
@@ -29,6 +30,7 @@ if (change_name_btn) {
       }
     } catch (err) {
       console.error("Error loading posts:", err);
+      warning_err(TRANSLATION.warnings.definitions.name);
     }
   });
 }

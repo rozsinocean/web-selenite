@@ -1,5 +1,6 @@
 import getCookie from "../../../global/js/utils/read_cookie.js";
 import getQueryParam from "../../../global/js/utils/query_parameters.js";
+import { warning_err } from "../../../global/js/warnings.js";
 const followers = document.getElementById("followers-count");
 
 export async function numFollowers() {
@@ -27,5 +28,6 @@ export async function numFollowers() {
     followers.innerText = num["followers_count"];
   } catch (err) {
     console.error("Error loading data:", err);
+    warning_err(TRANSLATION.warnings.profile.follow.num_follow);
   }
 }

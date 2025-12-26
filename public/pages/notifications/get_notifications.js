@@ -1,3 +1,4 @@
+import { warning_err } from "../../global/js/warnings.js";
 import getCookie from "./../../global/js/utils/read_cookie.js";
 
 async function getAll() {
@@ -43,6 +44,7 @@ async function getAll() {
     `;
   } catch (err) {
     console.error("Error loading posts:", err);
+    warning_err(TRANSLATION.warnings.notifications.get);
   }
 }
 

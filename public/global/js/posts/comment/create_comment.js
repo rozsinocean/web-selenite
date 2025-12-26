@@ -1,3 +1,4 @@
+import { warning_err } from "../../warnings.js";
 import getCookie from "./../../utils/read_cookie.js";
 
 const send_comment = document.getElementById("send-comment");
@@ -56,6 +57,7 @@ if (send_comment) {
       user_comments_section.innerHTML += commentHTML;
     } catch (err) {
       console.error("Error loading comment:", err);
+      warning_err(TRANSLATION.warnings.comment.create);
     }
   });
 }

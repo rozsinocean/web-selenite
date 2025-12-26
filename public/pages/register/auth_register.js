@@ -1,3 +1,5 @@
+import { warning_err } from "../../global/js/warnings";
+
 const form = document.getElementById("register-form");
 
 form.addEventListener("submit", async (e) => {
@@ -32,5 +34,6 @@ form.addEventListener("submit", async (e) => {
     window.location.href = `${BASE_URL}/?page=login`;
   } catch (err) {
     console.error("Network error:", err);
+    warning_err(TRANSLATION.warnings.auth.follow.register);
   }
 });

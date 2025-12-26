@@ -20,6 +20,8 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 </head>
 
 <body>
+    <?php require_once "./private/components/warning/warning.php"; ?>
+
     <main>
         <form id="login-form">
             <div>
@@ -76,6 +78,7 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 <script>
 const BASE_URL = "<?= $base ?>";
 const URL = "<?= URL ?>";
+const TRANSLATION = <?php echo json_encode($translation); ?>;
 </script>
 
 <script type="module" src="<?= $base ?>/public/global/js/main.js"></script>

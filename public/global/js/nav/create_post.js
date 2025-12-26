@@ -1,4 +1,5 @@
 import getCookie from "../utils/read_cookie.js";
+import { warning_err } from "../warnings.js";
 import { state } from "./../state.js";
 import { encodeImageFileAsBase64 } from "./../utils/encodeBase64.js";
 
@@ -69,10 +70,9 @@ if (submit_post) {
       if (!response.ok) {
         throw new Error(data.error || "Request failed");
       }
-
-      console.log(data);
     } catch (err) {
       console.error("Network error:", err);
+      warning_err(TRANSLATION.warnings.post.create.err);
     }
   });
 }

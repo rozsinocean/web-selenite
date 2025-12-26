@@ -1,3 +1,4 @@
+import { warning_err } from "../../warnings.js";
 import getCookie from "./../../utils/read_cookie.js";
 
 export async function getComments(post_id) {
@@ -52,5 +53,6 @@ export async function getComments(post_id) {
     }
   } catch (err) {
     console.error("Error loading communities:", err);
+    warning_err(TRANSLATION.warnings.comment.get);
   }
 }
