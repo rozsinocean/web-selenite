@@ -1,7 +1,6 @@
-import { communityBtnLoaded } from "./create_community.js";
-import getCookie from "../../global/js/utils/read_cookie.js";
-import { state, setState } from "./../../global/js/state.js";
-import { warning_err } from "../../global/js/warnings.js";
+import getCookie from "../../../global/js/utils/read_cookie.js";
+import { warning_err } from "../../../global/js/warnings.js";
+import getCommunitiesLoaded from "./community_form.js";
 
 const view_communities = document.getElementById("view-communities");
 const community_container = document.querySelector(".post-container");
@@ -60,7 +59,7 @@ async function getCommunities(user_id) {
           </div>
         `;
 
-    communityBtnLoaded();
+    getCommunitiesLoaded();
   } catch (err) {
     console.error("Error loading communities:", err);
     warning_err(TRANSLATION.warnings.profile.follow.community_info);

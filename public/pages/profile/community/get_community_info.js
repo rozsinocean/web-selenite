@@ -1,12 +1,12 @@
-import getCookie from "../../global/js/utils/read_cookie.js";
-import getQueryParam from "../../global/js/utils/query_parameters.js";
-import { isFollowing } from "./follow/following.js";
-import { numFollowers } from "./follow/numFollowers.js";
-import { warning_err } from "../../global/js/warnings.js";
+import getCookie from "../../../global/js/utils/read_cookie.js";
+import getQueryParam from "../../../global/js/utils/query_parameters.js";
+import { isMember } from "../member/isMember.js";
+import { numMembers } from "../member/numMembers.js";
+import { warning_err } from "../../../global/js/warnings.js";
 
 const page_is_community = getQueryParam("page");
 
-async function getUserInfo() {
+async function getCommunityInfo() {
   const token = getCookie("authToken");
 
   const header_name = document.getElementById("header-name");
@@ -16,13 +16,16 @@ async function getUserInfo() {
   const id = getQueryParam("id");
 
   try {
-    const response = await fetch(`${URL}?endpoint=users&id=${id}&method=GET`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await fetch(
+      `${URL}?endpoint=communities&id=${id}&method=GET`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     const data = await response.json();
 
@@ -41,18 +44,18 @@ async function getUserInfo() {
       profile_background.src = `data:${data.background_mime};base64,${data.background}`;
     }
 
-    isFollowing();
-    numFollowers();
+    isMember();
+    numMembers();
 
     document.dispatchEvent(
       new CustomEvent("profileInfoReady", { detail: data.user_id })
     );
   } catch (err) {
     console.error("Error loading profile:", err);
-    warning_err(TRANSLATION.warnings.profile.follow.user_info);
+    warning_err(TRANSLATION.warnings.profile.follow.community_info);
   }
 }
 
-if (page_is_community == "profile") {
-  getUserInfo();
+if (page_is_community == "community") {
+  getCommunityInfo();
 }
