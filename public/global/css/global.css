@@ -166,7 +166,9 @@ form {
 }
 
 .hidden {
-  display: none !important;
+  /* display: none !important; */
+  opacity: 0;
+  visibility: hidden;
 }
 
 .align-center {
