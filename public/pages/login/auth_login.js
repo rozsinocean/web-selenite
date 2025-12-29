@@ -1,4 +1,4 @@
-import { warning_err } from "../../global/js/warnings";
+import { warning_err } from "../../global/js/warnings.js";
 
 const form = document.getElementById("login-form");
 
