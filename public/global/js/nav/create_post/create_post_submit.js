@@ -1,33 +1,16 @@
-import getCookie from "../utils/read_cookie.js";
-import { warning_err } from "../warnings.js";
-import { state } from "./../state.js";
-import { encodeImageFileAsBase64 } from "./../utils/encodeBase64.js";
+import { encodeImageFileAsBase64 } from "../../utils/encodeBase64.js";
+import getCookie from "../../utils/read_cookie.js";
+import { warning_err } from "../../warnings.js";
+import { state } from "./../../state.js";
 
-const create_post_form = document.getElementById("create-post-form");
-const create_post = document.getElementById("add-post-btn");
-const submit_post = document.getElementById("submit-post");
-const close_post_creation = document.getElementById("close-post-creation");
-
-if (create_post) {
-  create_post.addEventListener("click", (e) => {
-    e.preventDefault();
-    create_post_form.classList.remove("hidden");
-  });
-}
-
-if (close_post_creation) {
-  close_post_creation.addEventListener("click", (e) => {
-    e.preventDefault();
-    create_post_form.classList.add("hidden");
-  });
-}
-
-if (submit_post) {
+export default function submitPost() {
+  const submit_post = document.getElementById("submit-post");
   submit_post.addEventListener("click", async (e) => {
     e.preventDefault();
 
     const token = getCookie("authToken");
 
+    const create_post_form = document.getElementById("create-post-form");
     const text = create_post_form.write_post.value.trim();
     const image = create_post_form.file_post.files[0];
 
@@ -35,7 +18,7 @@ if (submit_post) {
     let mimeType = null;
 
     if (image) {
-      const { base64, mime } = await encodeImageFileAsBase64(image);
+      const { base64, mime } = encodeImageFileAsBase64(image);
       if (!base64) {
         throw new Error("File is bigger than 500kb");
       }
@@ -70,6 +53,8 @@ if (submit_post) {
       if (!response.ok) {
         throw new Error(data.error || "Request failed");
       }
+
+      location.reload();
     } catch (err) {
       console.error("Network error:", err);
       warning_err(TRANSLATION.warnings.post.create.err);
