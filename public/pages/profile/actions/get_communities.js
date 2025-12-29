@@ -34,7 +34,7 @@ async function getCommunities(user_id) {
         community.category && community.category.trim() !== "";
 
       const communityHTML = `
-        <div class="post flex-h">
+        <div class="flex-h">
             <a href="${BASE_URL}?page=community&id=${
         community.community_id
       }" class="info">

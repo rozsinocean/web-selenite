@@ -1,13 +1,17 @@
 <template id="post-template">
     <div class="post flex-v">
-        <a href="#" class="info">
-            <img src="./public/global/img/avatar.svg" alt="<?= $translation['post']['avatar'] ?>" class="small-avatar">
-            <h3 class="name"><?= $translation['base']['username'] ?></h3>
-        </a>
+        <div class="post-header flex-h">
+            <a href="#" class="info">
+                <img src="./public/global/img/avatar.svg" alt="<?= $translation['post']['avatar'] ?>"
+                    class="small-avatar">
+                <h3 class="name"><?= $translation['base']['username'] ?></h3>
+            </a>
+        </div>
 
-        <div class="text"><?= $translation['post']['text'] ?></div>
-
-        <img src="" alt="<?= $translation['post']['image'] ?>" class="img-content">
+        <div id="post-body" class="flex-v">
+            <div class="text"><?= $translation['post']['text'] ?></div>
+            <img src="" alt="<?= $translation['post']['image'] ?>" class="img-content">
+        </div>
 
         <div class="flex-h">
             <a class="flex-h like-btn" id="like-btn">
