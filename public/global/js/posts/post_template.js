@@ -1,6 +1,5 @@
 export default function post_template(posts_data, container) {
   const template_post = document.getElementById("post-template");
-  console.log(template_post);
   if (!template_post) return;
 
   posts_data.forEach((post) => {
