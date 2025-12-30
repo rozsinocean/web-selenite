@@ -12,6 +12,7 @@
   box-shadow: 0 0 1.5rem var(--black);
   background-color: var(--dark-dark-gray);
   transition: 0.3s ease-in-out;
+  z-index: 10;
 }
 
 #write-post {
