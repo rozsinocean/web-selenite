@@ -1,11 +1,10 @@
+import { setState } from "../state.js";
 import getQueryParam from "../utils/query_parameters.js";
 import getCookie from "../utils/read_cookie.js";
 
 const username = document.getElementById("username");
 const avatar = document.getElementById("avatar");
 const profile_link = document.getElementById("profile-link");
-const username_create = document.getElementById("username-create");
-const avatar_create = document.getElementById("avatar-create");
 
 async function verifyAuth() {
   const token = getCookie("authToken");
@@ -27,6 +26,8 @@ async function verifyAuth() {
     if (data.avatar)
       avatar.src = `data:${data.avatar_mime};base64,${data.avatar}`;
     profile_link.href = profile_link.href + `?page=profile&id=${data.user_id}`;
+
+    setState({ current_profile: data });
   } catch (err) {
     console.error(err);
     window.location.href = `${BASE_URL}?page=login`;

@@ -4,5 +4,6 @@ import "./community/get_community_info.js";
 import "./community/get_community_posts.js";
 import "./actions/get_communities.js";
 import "./actions/create_community.js";
+import "./actions/get_members.js";
 import "./follow/follow_user_btn.js";
 import "./member/follow_community_btn.js";
