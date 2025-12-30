@@ -1,4 +1,5 @@
 import submitPost from "./create_post_submit.js";
+import dropdown from "./dropdown.js";
 
 const add_post_btn = document.getElementById("add-post-btn");
 if (add_post_btn) {
@@ -22,6 +23,8 @@ if (add_post_btn) {
 
     const active_form = main_container.querySelector("#create-post-form");
     if (!active_form) console.log("Not found");
+
+    dropdown(active_form);
     const active_background = main_container.querySelector(".close-popup");
 
     active_form

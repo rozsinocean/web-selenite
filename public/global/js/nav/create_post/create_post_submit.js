@@ -10,6 +10,7 @@ export default function submitPost() {
 
     const token = getCookie("authToken");
 
+    const community_id = document.querySelector("#selected-community-id");
     const create_post_form = document.getElementById("create-post-form");
     const text = create_post_form.write_post.value.trim();
     const image = create_post_form.file_post.files[0];
@@ -30,13 +31,23 @@ export default function submitPost() {
       throw new Error("Text and image cannot be empty at the same time.");
     }
 
-    const formData = {
-      community_id: state.current_profile,
-      text: text,
-      image: imageData,
-      mime: mimeType,
-      exclusive: create_post_form.exclusive.value,
-    };
+    let formData = {};
+    if (community_id.value != "null") {
+      formData = {
+        community_id: community_id.value,
+        text: text,
+        image: imageData,
+        mime: mimeType,
+        exclusive: create_post_form.exclusive.value,
+      };
+    } else {
+      formData = {
+        text: text,
+        image: imageData,
+        mime: mimeType,
+        exclusive: create_post_form.exclusive.value,
+      };
+    }
 
     try {
       const response = await fetch(`${URL}?endpoint=posts&method=POST`, {
