@@ -50,6 +50,12 @@ async function getCommunitiesMembers() {
 
       members_container.innerHTML += memberHTML;
     });
+
+    const no_more_div = document.createElement("div");
+    no_more_div.classList.add("end");
+    no_more_div.innerHTML = `<p>${TRANSLATION.base.anywhere}</p>`;
+
+    members_container.appendChild(no_more_div);
   } catch (err) {
     console.error("Error loading communities:", err);
     warning_err(TRANSLATION.warnings.profile.follow.community_info);
@@ -57,7 +63,8 @@ async function getCommunitiesMembers() {
 }
 
 document.addEventListener("profileInfoReady", (e) => {
-  if (e.detail == state.current_profile.user_id) {
+  const curr_page = getQueryParam("page");
+  if (e.detail == state.current_profile.user_id && curr_page == "community") {
     e.preventDefault();
 
     const view_selector = document.querySelector(".view-selector");
