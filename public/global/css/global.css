@@ -166,9 +166,7 @@ form {
 }
 
 .hidden {
-  /* display: none !important; */
-  opacity: 0;
-  visibility: hidden;
+  display: none !important;
 }
 
 .close-popup {

@@ -10,7 +10,10 @@ export default async function dropdown(active_form) {
   const current_avatar = active_form.querySelector("#avatar-create");
   const current_name = active_form.querySelector("#username-create");
 
-  current_avatar.src = `data:${state.current_profile.avatar_mime};base64,${state.current_profile.avatar}`;
+  current_avatar.src =
+    state.current_profile.avatar_mime == null
+      ? `./public/global/img/avatar.svg`
+      : `data:${state.current_profile.avatar_mime};base64,${state.current_profile.avatar}`;
   current_name.textContent = state.current_profile.name;
 
   user_selector.addEventListener("click", (event) => {
@@ -39,7 +42,7 @@ export default async function dropdown(active_form) {
 
       const imgSrc = community.avatar
         ? `data:${community.avatar_mime};base64,${community.avatar}`
-        : "default-avatar.png";
+        : "./public/global/img/avatar.svg";
 
       item.innerHTML = `
                 <img src="${imgSrc}">
