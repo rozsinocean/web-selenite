@@ -185,3 +185,8 @@ form {
 .align-center {
   align-self: center;
 }
+
+.end {
+  padding: 1rem;
+  align-self: center;
+}

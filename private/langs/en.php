@@ -8,6 +8,7 @@ return [
         'background_alt' => 'Background image',
         'search' => '/public/global/img/search.gif',
         'search_alt' => 'Search animation',
+        'anywhere' => 'You’ve reached the end',
     ],
     'login' => [
         'page_title' => 'Login',

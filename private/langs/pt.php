@@ -8,6 +8,7 @@ return [
         'background_alt' => 'Imagem de fundo',
         'search' => '/public/global/img/search.gif',
         'search_alt' => 'Animação de pesquisa',
+        'anywhere' => 'Atingiste o fim',
     ],
     'login' => [
         'page_title' => 'Entrar',
@@ -60,6 +61,10 @@ return [
     ],
     'notifications' => [
         'page_title' => 'Notificações',
+        'community' => [
+            'title' => "Nova notificação na comunidade ",
+            'subtitle' => "Pode clicar na notificação para ir á comunidade."
+        ]
     ],
     'conversations' => [
         'page_title' => 'Mensagens',
