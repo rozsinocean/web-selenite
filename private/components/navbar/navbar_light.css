@@ -35,15 +35,6 @@ nav li a:hover {
   background-color: var(--light-gray);
 }
 
-nav #logout-btn {
-  margin-inline: 2rem;
-}
-
-nav #logout-btn:hover {
-  background-color: var(--err-color);
-  color: var(--white);
-}
-
 nav #add-post-btn {
   margin-inline: 2rem;
 }

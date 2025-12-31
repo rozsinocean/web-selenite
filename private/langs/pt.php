@@ -44,7 +44,6 @@ return [
         'notification' => 'Notificações',
         'definition' => 'Definições',
         'add_post' => 'Nova publicação',
-        'signout' => 'Sair',
     ],
     'home' => [
         'page_title' => 'Início',
@@ -100,7 +99,8 @@ return [
             'sub_title' => 'Atualize a imagem de fundo do seu perfil.',
             'input' => 'Selecionar imagem',
             'send' => 'Guardar'
-        ]
+        ],
+        'signout' => "Sair de conta"
     ],
     'create_post' => [
         'exclusive_options' => [

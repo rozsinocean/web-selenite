@@ -128,6 +128,10 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
                 </div>
 
                 <div class="hr"></div>
+
+                <div class="end">
+                    <button id="logout-btn"><?= $translation['definitions']['signout'] ?></button>
+                </div>
             </div>
         </section>
     </main>
