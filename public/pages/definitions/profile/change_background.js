@@ -1,11 +1,12 @@
-import getCookie from "../../global/js/utils/read_cookie.js";
-import { encodeImageFileAsBase64 } from "../../global/js/utils/encodeBase64.js";
-import { warning_err } from "../../global/js/warnings.js";
+import getCookie from "../../../global/js/utils/read_cookie.js";
+import { encodeImageFileAsBase64 } from "../../../global/js/utils/encodeBase64.js";
+import { warning_err } from "../../../global/js/warnings.js";
 
-const change_background_btn = document.getElementById("change-background");
+export default function changeBackground() {
+  const change_background_btn = document.getElementById("change-background");
+  change_background_btn.addEventListener("click", async (e) => {
+    e.preventDefault();
 
-if (change_background_btn) {
-  change_background_btn.addEventListener("click", async () => {
     const token = getCookie("authToken");
 
     const image_background = document.getElementById("file-background");
@@ -27,13 +28,22 @@ if (change_background_btn) {
       throw new Error("Cannot find the image file.");
     }
 
+    const community_id = document.getElementById("selected-community-id");
     const formData = {
+      community_id: community_id.value != "null" ? community_id.value : null,
       background: imageData,
       background_mime: mimeType,
     };
 
+    let var_url = "";
+    if (community_id.value != "null") {
+      var_url = `${URL}?endpoint=communities&method=POST`;
+    } else {
+      var_url = `${URL}?endpoint=users&method=PUT`;
+    }
+
     try {
-      const response = await fetch(`${URL}?endpoint=users&method=PUT`, {
+      const response = await fetch(`${var_url}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -45,7 +55,7 @@ if (change_background_btn) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(posts.error || "Failed to fetch notifications");
+        throw new Error(data.error || "Failed to fetch notifications");
       }
     } catch (err) {
       console.error("Error loading posts:", err);

@@ -1,4 +1,2 @@
-import "./change_avatar.js";
-import "./change_background.js";
-import "./change_name.js";
+import "./profile/profile_form.js";
 import "./auth_logout.js";

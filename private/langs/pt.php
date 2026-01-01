@@ -70,7 +70,6 @@ return [
     ],
     'definitions' => [
         'page_title' => 'Definições',
-        'profile' => 'Alterações no perfil',
         'language' => [
             'name' => 'Português',
             'title' => 'Idioma',
@@ -82,23 +81,27 @@ return [
             'light' => 'Claro',
             'dark' => 'Escuro',
         ],
-        'name' => [
-            'title' => 'Alterar nome',
-            'sub_title' => 'Atualize o nome do seu perfil.',
-            'input' => 'Escreva aqui...',
-            'send' => 'Guardar'
-        ],
-        'avatar' => [
-            'title' => 'Alterar avatar',
-            'sub_title' => 'Atualize a imagem do seu avatar.',
-            'input' => 'Selecionar imagem',
-            'send' => 'Guardar'
-        ],
-        'background' => [
-            'title' => 'Alterar fundo',
-            'sub_title' => 'Atualize a imagem de fundo do seu perfil.',
-            'input' => 'Selecionar imagem',
-            'send' => 'Guardar'
+        'profile' => [
+            'title' => 'Alterações no perfil',
+            'sub_title' => 'Clique para fazer alterações no perfil',
+            'name' => [
+                'title' => 'Alterar nome',
+                'sub_title' => 'Atualize o nome do seu perfil.',
+                'input' => 'Escreva aqui...',
+                'send' => 'Guardar'
+            ],
+            'avatar' => [
+                'title' => 'Alterar avatar',
+                'sub_title' => 'Atualize a imagem do seu avatar.',
+                'input' => 'Selecionar imagem',
+                'send' => 'Guardar'
+            ],
+            'background' => [
+                'title' => 'Alterar fundo',
+                'sub_title' => 'Atualize a imagem de fundo do seu perfil.',
+                'input' => 'Selecionar imagem',
+                'send' => 'Guardar'
+            ],
         ],
         'signout' => "Sair de conta"
     ],

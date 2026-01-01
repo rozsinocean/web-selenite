@@ -1,11 +1,12 @@
-import getCookie from "../../global/js/utils/read_cookie.js";
-import { encodeImageFileAsBase64 } from "../../global/js/utils/encodeBase64.js";
-import { warning_err } from "../../global/js/warnings.js";
+import getCookie from "../../../global/js/utils/read_cookie.js";
+import { encodeImageFileAsBase64 } from "../../../global/js/utils/encodeBase64.js";
+import { warning_err } from "../../../global/js/warnings.js";
 
-const change_avatar_btn = document.getElementById("change-avatar");
+export default function changeAvatar() {
+  const change_avatar_btn = document.getElementById("change-avatar");
+  change_avatar_btn.addEventListener("click", async (e) => {
+    e.preventDefault();
 
-if (change_avatar_btn) {
-  change_avatar_btn.addEventListener("click", async () => {
     const token = getCookie("authToken");
 
     const image_avatar = document.getElementById("file-avatar");
@@ -27,13 +28,22 @@ if (change_avatar_btn) {
       throw new Error("Cannot find the image file.");
     }
 
+    const community_id = document.getElementById("selected-community-id");
     const formData = {
+      community_id: community_id.value != "null" ? community_id.value : null,
       avatar: imageData,
       avatar_mime: mimeType,
     };
 
+    let var_url = "";
+    if (community_id.value != "null") {
+      var_url = `${URL}?endpoint=communities&method=POST`;
+    } else {
+      var_url = `${URL}?endpoint=users&method=PUT`;
+    }
+
     try {
-      const response = await fetch(`${URL}?endpoint=users&method=PUT`, {
+      const response = await fetch(`${var_url}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -45,10 +55,10 @@ if (change_avatar_btn) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(posts.error || "Failed to fetch notifications");
+        throw new Error(data.error || "Failed to change avatar");
       }
     } catch (err) {
-      console.error("Error loading posts:", err);
+      console.error("Error changing avatar:", err);
       warning_err(TRANSLATION.warnings.definitions.avatar);
     }
   });

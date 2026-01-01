@@ -4,6 +4,9 @@ body {
   display: grid;
   grid-template-columns: auto 1fr;
   background-color: var(--light-light-gray);
+
+  scrollbar-color: var(--light-gray) var(--white);
+  scrollbar-width: thin;
 }
 
 main {
@@ -31,10 +34,6 @@ main {
   justify-items: center;
   gap: 1rem;
   overflow: auto;
-
-  /* Firefox */
-  scrollbar-color: var(--light-gray) var(--white);
-  scrollbar-width: thin;
 }
 
 .hr {
@@ -93,4 +92,48 @@ select {
   background-color: var(--light-gray);
   border-color: var(--light-dark-gray);
   border-radius: 0.5rem;
+}
+
+.custom-dropdown {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--light-light-gray);
+  border-radius: 8px;
+  width: 250px;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-list.show {
+  display: block;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  gap: 10px;
+  transition: background 0.2s;
+}
+
+.option-item:hover {
+  background: var(--light-gray);
+}
+
+.option-item img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
 }
