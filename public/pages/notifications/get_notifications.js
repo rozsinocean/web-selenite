@@ -33,47 +33,70 @@ async function getAll() {
         new_notification.classList.add("not-read");
       }
 
-      if (notification.type === "community_post") {
-        const notification_info = document.createElement("div");
+      const isCommunity = notification.type === "community_post";
+      const name = isCommunity
+        ? notification.community_name
+        : notification.user_name;
+      const translation = isCommunity
+        ? TRANSLATION.notifications.community
+        : TRANSLATION.notifications.user;
 
-        const community = document.createElement("span");
-        community.textContent = notification.community_name;
+      const notification_info = document.createElement("div");
+      notification_info.classList.add("flex-h");
+
+      {
+        // AVATAR
+        const avatar_container = document.createElement("div");
+        const avatar_img = document.createElement("img");
+        avatar_img.src = notification.avatar
+          ? `data:${notification.avatar_mime};base64,${notification.avatar}`
+          : `${BASE_URL}/public/global/img/avatar.svg`;
+        avatar_img.alt = "Avatar";
+
+        avatar_container.appendChild(avatar_img);
+        notification_info.appendChild(avatar_container);
+      }
+      {
+        // INFO
+        const text_content = document.createElement("div");
+        const span_name = document.createElement("span");
+        span_name.textContent = name;
 
         const title = document.createElement("h4");
-        title.textContent = TRANSLATION.notifications.community.title;
-        title.appendChild(community);
+        title.textContent = translation.title;
+        title.appendChild(span_name);
 
         const message = document.createElement("p");
-        message.textContent = TRANSLATION.notifications.community.subtitle;
+        message.textContent = translation.subtitle;
 
-        notification_info.appendChild(title);
-        notification_info.appendChild(message);
+        text_content.appendChild(title);
+        text_content.appendChild(message);
+
+        notification_info.appendChild(text_content);
         new_notification.appendChild(notification_info);
-
+      }
+      {
+        // TIME
         const time_container = document.createElement("div");
         time_container.classList.add("time");
-
-        const parts = notification.sent_at.split(" ");
-        const date_str = parts[0];
-        const time_str = parts[1];
+        const [date_str, time_str] = notification.sent_at.split(" ");
 
         const time_h5 = document.createElement("h5");
         time_h5.textContent = time_str;
-        time_container.appendChild(time_h5);
-
         const date_h5 = document.createElement("h5");
         date_h5.textContent = date_str;
+
+        time_container.appendChild(time_h5);
         time_container.appendChild(date_h5);
-
         new_notification.appendChild(time_container);
-
-        new_notification.addEventListener("click", async (e) => {
-          if (!notification.by_id) return;
-
-          await readNotifications(notification.notification_id);
-          window.location.href = `${BASE_URL}?page=community&id=${notification.by_id}`;
-        });
       }
+
+      new_notification.addEventListener("click", async () => {
+        if (!notification.by_id) return;
+        await readNotifications(notification.notification_id);
+        const page = isCommunity ? "community" : "profile";
+        window.location.href = `${BASE_URL}?page=${page}&id=${notification.by_id}`;
+      });
 
       notification_container.appendChild(new_notification);
 

@@ -63,6 +63,10 @@ return [
         'community' => [
             'title' => "Nova notificação na comunidade ",
             'subtitle' => "Pode clicar na notificação para ir á comunidade."
+        ],
+        'user' => [
+            'title' => "Nova notificação pelo utilizador ",
+            'subtitle' => "Pode clicar na notificação para ir ao perfil."
         ]
     ],
     'conversations' => [
