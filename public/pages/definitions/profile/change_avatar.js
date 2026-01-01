@@ -37,7 +37,7 @@ export default function changeAvatar() {
 
     let var_url = "";
     if (community_id.value != "null") {
-      var_url = `${URL}?endpoint=communities&method=POST`;
+      var_url = `${URL}?endpoint=communities&method=PATCH`;
     } else {
       var_url = `${URL}?endpoint=users&method=PUT`;
     }
