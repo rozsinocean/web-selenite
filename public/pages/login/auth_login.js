@@ -29,6 +29,6 @@ form.addEventListener("submit", async (e) => {
     window.location.href = `${BASE_URL}/`;
   } catch (err) {
     console.error(err);
-    warning_err(TRANSLATION.warnings.auth.follow.login);
+    warning_err(TRANSLATION.warnings.auth.login);
   }
 });

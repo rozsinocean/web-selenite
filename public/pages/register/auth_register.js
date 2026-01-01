@@ -1,4 +1,4 @@
-import { warning_err } from "../../global/js/warnings";
+import { warning_err } from "../../global/js/warnings.js";
 
 const form = document.getElementById("register-form");
 
@@ -23,10 +23,8 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify(formData),
     });
 
-    console.log(res);
     const data = await res.json();
     console.log(data);
-
     if (!res.ok) {
       throw new Error(data.error || "Registration failed");
     }
@@ -34,6 +32,6 @@ form.addEventListener("submit", async (e) => {
     window.location.href = `${BASE_URL}/?page=login`;
   } catch (err) {
     console.error("Network error:", err);
-    warning_err(TRANSLATION.warnings.auth.follow.register);
+    warning_err(TRANSLATION.warnings.auth.register);
   }
 });
