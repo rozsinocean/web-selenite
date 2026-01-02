@@ -1,6 +1,6 @@
 import getCookie from "../../../global/js/utils/read_cookie.js";
 import { encodeImageFileAsBase64 } from "../../../global/js/utils/encodeBase64.js";
-import { warning_err } from "../../../global/js/warnings.js";
+import { warning_err, warning_success } from "../../../global/js/warnings.js";
 
 export default function changeAvatar() {
   const change_avatar_btn = document.getElementById("change-avatar");
@@ -18,6 +18,7 @@ export default function changeAvatar() {
     if (image) {
       const { base64, mime } = await encodeImageFileAsBase64(image);
       if (!base64) {
+        warning_err(TRANSLATION.warnings.image);
         throw new Error("File is bigger than 500kb");
       }
       imageData = base64;
@@ -57,6 +58,8 @@ export default function changeAvatar() {
       if (!response.ok) {
         throw new Error(data.error || "Failed to change avatar");
       }
+
+      warning_success(TRANSLATION.definitions.profile.avatar.success);
     } catch (err) {
       console.error("Error changing avatar:", err);
       warning_err(TRANSLATION.warnings.definitions.avatar);

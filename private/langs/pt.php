@@ -101,19 +101,22 @@ return [
                 'title' => 'Alterar nome',
                 'sub_title' => 'Atualize o nome do seu perfil.',
                 'input' => 'Escreva aqui...',
-                'send' => 'Guardar'
+                'send' => 'Guardar',
+                'success' => 'Nome atualizado com sucesso.'
             ],
             'avatar' => [
                 'title' => 'Alterar avatar',
                 'sub_title' => 'Atualize a imagem do seu avatar.',
                 'input' => 'Selecionar imagem',
-                'send' => 'Guardar'
+                'send' => 'Guardar',
+                'success' => 'Avatar atualizado com sucesso.'
             ],
             'background' => [
                 'title' => 'Alterar fundo',
                 'sub_title' => 'Atualize a imagem de fundo do seu perfil.',
                 'input' => 'Selecionar imagem',
-                'send' => 'Guardar'
+                'send' => 'Guardar',
+                'success' => 'Fundo atualizado com sucesso.'
             ],
         ],
         'signout' => "Terminar sessão"

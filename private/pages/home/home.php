@@ -31,7 +31,6 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
             <div class="view-selector">
                 <a id="view-all"><?= $translation['home']['view_all'] ?></a>
                 <a id="view-communities"><?= $translation['home']['view_communities'] ?></a>
-                <a id="view-search"><?= $translation['home']['view_search'] ?></a>
             </div>
         </section>
 

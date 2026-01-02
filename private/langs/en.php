@@ -101,19 +101,22 @@ return [
                 'title' => 'Change name',
                 'sub_title' => 'Update your profile name.',
                 'input' => 'Type here...',
-                'send' => 'Save'
+                'send' => 'Save',
+                'success' => 'Name updated successfully.'
             ],
             'avatar' => [
                 'title' => 'Change avatar',
                 'sub_title' => 'Update your avatar image.',
                 'input' => 'Select image',
-                'send' => 'Save'
+                'send' => 'Save',
+                'success' => 'Avatar updated successfully.'
             ],
             'background' => [
                 'title' => 'Change background',
                 'sub_title' => 'Update your profile background image.',
                 'input' => 'Select image',
-                'send' => 'Save'
+                'send' => 'Save',
+                'success' => 'Background updated successfully.'
             ],
         ],
         'signout' => "Sign out"

@@ -37,6 +37,8 @@ export default function changeName() {
       if (!response.ok) {
         throw new Error(data.error || "Failed to fetch notifications");
       }
+
+      warning_success(TRANSLATION.definitions.profile.name.success);
     } catch (err) {
       console.error("Error loading posts:", err);
       warning_err(TRANSLATION.warnings.definitions.name);

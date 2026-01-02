@@ -105,11 +105,10 @@ async function getAll() {
       notification_container.appendChild(hr);
     });
 
-    const no_more_div = document.createElement("div");
-    no_more_div.classList.add("end");
-    no_more_div.innerHTML = `<p>${TRANSLATION.base.anywhere}</p>`;
-
-    notification_container.appendChild(no_more_div);
+    const end = document.createElement("p");
+    end.classList.add("end");
+    end.textContent = TRANSLATION.base.anywhere;
+    notification_container.appendChild(end);
   } catch (err) {
     console.error("Error loading posts:", err);
     warning_err(TRANSLATION.warnings.notifications.get);

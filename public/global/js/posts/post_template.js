@@ -46,9 +46,8 @@ export default function post_template(posts_data, container) {
     container.appendChild(hr_div);
   });
 
-  container.innerHTML += `
-        <div class="align-center">
-          <p>There's no more here</p>
-        </div>
-      `;
+  const end = document.createElement("p");
+  end.classList.add("end");
+  end.textContent = TRANSLATION.base.anywhere;
+  container.appendChild(end);
 }

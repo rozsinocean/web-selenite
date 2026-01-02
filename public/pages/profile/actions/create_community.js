@@ -24,6 +24,7 @@ export default function submitCommunity() {
     if (avatar) {
       const { base64, mime } = await encodeImageFileAsBase64(avatar);
       if (!base64) {
+        warning_err(TRANSLATION.warnings.image);
         throw new Error("File is bigger than 500kb");
       }
       avatarData = base64;
@@ -33,6 +34,7 @@ export default function submitCommunity() {
     if (background) {
       const { base64, mime } = await encodeImageFileAsBase64(background);
       if (!base64) {
+        warning_err(TRANSLATION.warnings.image);
         throw new Error("File is bigger than 500kb");
       }
       backgroundData = base64;

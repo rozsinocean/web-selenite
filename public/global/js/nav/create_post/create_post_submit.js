@@ -21,6 +21,7 @@ export default function submitPost() {
     if (image) {
       const { base64, mime } = encodeImageFileAsBase64(image);
       if (!base64) {
+        warning_err(TRANSLATION.warnings.image);
         throw new Error("File is bigger than 500kb");
       }
       imageData = base64;

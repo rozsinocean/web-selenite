@@ -99,7 +99,7 @@ export async function getConversation() {
       container.appendChild(hr);
     });
 
-    const end = document.createElement("div");
+    const end = document.createElement("p");
     end.classList.add("end");
     end.textContent = TRANSLATION.conversations.conversation.end;
     container.appendChild(end);

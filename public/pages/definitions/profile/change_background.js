@@ -18,6 +18,7 @@ export default function changeBackground() {
     if (image) {
       const { base64, mime } = await encodeImageFileAsBase64(image);
       if (!base64) {
+        warning_err(TRANSLATION.warnings.image);
         throw new Error("File is bigger than 500kb");
       }
       imageData = base64;
@@ -57,6 +58,8 @@ export default function changeBackground() {
       if (!response.ok) {
         throw new Error(data.error || "Failed to fetch notifications");
       }
+
+      warning_success(TRANSLATION.definitions.profile.background.success);
     } catch (err) {
       console.error("Error loading posts:", err);
       warning_err(TRANSLATION.warnings.definitions.background);
