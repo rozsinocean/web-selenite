@@ -30,16 +30,11 @@ $translation = include __DIR__ . "/../../langs/$lang.php";
 
         <section class="content flex-v">
             <div class="info_container">
-                <?php for ($j = 0; $j < 5; $j++) { ?>
-                <div class="flex-h">
-                    <div>
-                        <h4>title</h4>
-                        <p>text</p>
+                <div id="conversations">
+                    <div class="end">
+                        <?= $translation['conversations']['conversation']['none'] ?>
                     </div>
-                    <div>time</div>
                 </div>
-                <div class="hr"></div>
-                <?php }?>
             </div>
         </section>
     </main>

@@ -11,31 +11,31 @@ return [
         'anywhere' => 'You’ve reached the end',
     ],
     'login' => [
-        'page_title' => 'Login',
+        'page_title' => 'Sign in',
         'title' => 'Access your account',
         'subtitle' => 'Log in to Selenite and continue your journey of sharing and creativity.',
         'email' => 'Email',
         'password' => 'Password',
-        'button' => 'Login',
+        'button' => 'Sign in',
         'register_text' => 'Don’t have an account?',
-        'register_link' => 'Create one here',
+        'register_link' => 'Create your account',
     ],
     'register' => [
-        'page_title'=> 'Register',
-        'title' => 'Create your account',
-        'subtitle' => 'Join the Selenite community and share your talent, knowledge, and creativity.',
+        'page_title'=> 'Create account',
+        'title' => 'Join Selenite',
+        'subtitle' => 'Join the community and share your talent, knowledge, and creativity.',
         'username' => 'Username',
         'email' => 'Email',
         'password' => 'Password',
         'confirm_password' => 'Confirm password',
         'birth' => 'Date of birth',
-        'birth_sub' => 'This information is private and will not be shown publicly or used to personalize content.',
+        'birth_sub' => 'This information is private and will not be displayed publicly or used to personalize content.',
         'day' => 'Day',
         'month' => 'Month',
         'year' => 'Year',
-        'button' => 'Sign up',
+        'button' => 'Register',
         'signin_text' => 'Already have an account?',
-        'signin_link' => 'Log in here',
+        'signin_link' => 'Sign in',
     ],
     'navbar' => [
         'home' => 'Home',
@@ -44,7 +44,6 @@ return [
         'notification' => 'Notifications',
         'definition' => 'Settings',
         'add_post' => 'New post',
-        'signout' => 'Logout',
     ],
     'home' => [
         'page_title' => 'Home',
@@ -61,13 +60,29 @@ return [
     ],
     'notifications' => [
         'page_title' => 'Notifications',
+        'community' => [
+            'title' => "New notification in the community ",
+            'subtitle' => "Click the notification to open the community."
+        ],
+        'user' => [
+            'title' => "New notification from the user ",
+            'subtitle' => "Click the notification to open the profile."
+        ]
     ],
     'conversations' => [
         'page_title' => 'Messages',
+        'conversation' => [
+            'none' => 'You have no conversations yet.',
+            'end' => 'You’ve reached the end of your conversations.',
+        ],
+        'image' => [
+            'send' => 'Sent an image.',
+            'button' => 'Image'
+        ],
+        'back' => 'Back',
     ],
     'definitions' => [
         'page_title' => 'Settings',
-        'profile' => 'Profile changes',
         'language' => [
             'name' => 'English',
             'title' => 'Language',
@@ -79,39 +94,53 @@ return [
             'light' => 'Light',
             'dark' => 'Dark',
         ],
-        'name' => [
-            'title' => 'Change name',
-            'sub_title' => 'Update your profile name.',
-            'input' => 'Type here...',
-            'send' => 'Save'
+        'profile' => [
+            'title' => 'Profile changes',
+            'sub_title' => 'Click to edit your profile information.',
+            'name' => [
+                'title' => 'Change name',
+                'sub_title' => 'Update your profile name.',
+                'input' => 'Type here...',
+                'send' => 'Save'
+            ],
+            'avatar' => [
+                'title' => 'Change avatar',
+                'sub_title' => 'Update your avatar image.',
+                'input' => 'Select image',
+                'send' => 'Save'
+            ],
+            'background' => [
+                'title' => 'Change background',
+                'sub_title' => 'Update your profile background image.',
+                'input' => 'Select image',
+                'send' => 'Save'
+            ],
         ],
-        'avatar' => [
-            'title' => 'Change avatar',
-            'sub_title' => 'Update your avatar image.',
-            'input' => 'Select image',
-            'send' => 'Save'
+        'signout' => "Sign out"
+    ],
+    'create_post' => [
+        'exclusive_options' => [
+            '0' => 'Non-exclusive post',
+            '1' => 'Exclusive post',
         ],
-        'background' => [
-            'title' => 'Change background',
-            'sub_title' => 'Update your profile background image.',
-            'input' => 'Select image',
-            'send' => 'Save'
-        ]
+        'textarea' => 'Write something...',
+        'file_input' => 'Upload image',
+        'submit' => 'Publish',
     ],
     'create_community' => [
         'title' => 'Create community',
-        'description' => 'Here you can create your communities',
+        'description' => 'Create your communities here.',
         'name' => [
             'title' => 'Community name',
-            'description'=> 'Enter the community name',
+            'description'=> 'Enter the community name.',
         ],
         'avatar' => [
             'title' => 'Profile image',
-            'description'=> 'Upload the profile image',
+            'description'=> 'Upload the profile image.',
         ],
         'background' => [
             'title' => 'Background image',
-            'description'=> 'Upload the background image',
+            'description'=> 'Upload the background image.',
         ],
         'submit' => 'Create',
     ],
@@ -127,52 +156,52 @@ return [
     ],
     'warnings' => [
         'auth' => [
-            'login' => 'Não foi possível iniciar sessão.',
-            'logout' => 'Não foi possível terminar sessão.',
-            'verify' => 'Não foi possível verificar a autenticação.',
-            'register' => 'Não foi possível concluir o registo.',
+            'login' => 'Unable to sign in.',
+            'logout' => 'Unable to sign out.',
+            'verify' => 'Unable to verify authentication.',
+            'register' => 'Unable to complete the registration.',
         ],
-
         'post' => [
-            'create' => 'Não foi possível criar a publicação.',
+            'create' => 'Unable to create the post.',
         ],
-
         'comment' => [
-            'create' => 'Não foi possível criar o comentário.',
-            'get' => 'Não foi possível obter os comentários.',
-            'likes_handler' => 'Não foi possível processar os gostos da publicação.',
+            'create' => 'Unable to create the comment.',
+            'get' => 'Unable to retrieve comments.',
+            'likes_handler' => 'Unable to process post likes.',
         ],
-
         'definitions' => [
-            'name' => 'Não foi possível alterar o nome.',
-            'avatar' => 'Não foi possível alterar o avatar.',
-            'background' => 'Não foi possível alterar o fundo.',
-            'main' => 'Não foi possível carregar as definições.',
+            'name' => 'Unable to change the name.',
+            'avatar' => 'Unable to change the avatar.',
+            'background' => 'Unable to change the background.',
+            'main' => 'Unable to load settings.',
         ],
-
         'home' => [
-            'get_communities' => 'Não foi possível obter as comunidades.',
-            'get_posts' => 'Não foi possível carregar a página inicial.',
+            'get_communities' => 'Unable to retrieve communities.',
+            'get_posts' => 'Unable to load the home feed.',
         ],
-
         'notifications' => [
-            'get' => 'Não foi possível carregar as notificações.',
+            'get' => 'Unable to load notifications.',
         ],
-
         'profile' => [
-            'user_info' => 'Não foi possível obter as informações do utilizador.',
-            'user_posts' => 'Não foi possível obter as publicações do utilizador.',
-            'community_info' => 'Não foi possível obter as informações da comunidade.',
-            'community_posts' => 'Não foi possível obter as publicações da comunidade.',
-            'create_community' => 'Não foi possível criar a comunidade.',
-            'membership' => 'Não foi possível verificar a adesão à comunidade.',
-            'members' => 'Não foi possível obter os membros da comunidade.',
-
+            'user_info' => 'Unable to retrieve user information.',
+            'user_posts' => 'Unable to retrieve user posts.',
+            'community_info' => 'Unable to retrieve community information.',
+            'community_posts' => 'Unable to retrieve community posts.',
+            'create_community' => 'Unable to create the community.',
+            'membership' => 'Unable to verify community membership.',
+            'members' => 'Unable to retrieve community members.',
             'follow' => [
-                'to_follow' => 'Não foi possível seguir o perfil ou comunidade.',
-                'following' => 'Não foi possível verificar se você segue o perfil ou comunidade.',
-                'num_follow' => 'Não foi possível obter o número de seguidores.',
+                'to_follow' => 'Unable to follow the profile or community.',
+                'following' => 'Unable to check if you follow the profile or community.',
+                'num_follow' => 'Unable to retrieve follower count.',
             ],
         ],
+        'conversations' => [
+            'conversations' => 'Unable to load your conversations.',
+            'messages' => 'Unable to load messages.',
+            'send_message' => 'Unable to send the message.',
+            'reload' => 'Unable to check for new messages.',
+        ],
+        'image' => 'The image is too large (max 500KB).',
     ],
 ];

@@ -29,7 +29,7 @@ return [
         'password' => 'Senha',
         'confirm_password' => 'Confirmar senha',
         'birth' => 'Data de nascimento',
-        'birth_sub' => 'Esta informação é privada e não será mostrada publicamente nem usada para personalizar o conteúdo.',
+        'birth_sub' => 'Esta informação é privada e não será exibida publicamente nem usada para personalizar conteúdo.',
         'day' => 'Dia',
         'month' => 'Mês',
         'year' => 'Ano',
@@ -62,15 +62,24 @@ return [
         'page_title' => 'Notificações',
         'community' => [
             'title' => "Nova notificação na comunidade ",
-            'subtitle' => "Pode clicar na notificação para ir á comunidade."
+            'subtitle' => "Clique na notificação para aceder à comunidade."
         ],
         'user' => [
-            'title' => "Nova notificação pelo utilizador ",
-            'subtitle' => "Pode clicar na notificação para ir ao perfil."
+            'title' => "Nova notificação do utilizador ",
+            'subtitle' => "Clique na notificação para aceder ao perfil."
         ]
     ],
     'conversations' => [
         'page_title' => 'Mensagens',
+        'conversation' => [
+            'none' => 'Ainda não tem conversas.',
+            'end' => 'Chegou ao fim das conversas.',
+        ],
+        'image' => [
+            'send' => 'Enviou uma imagem.',
+            'button' => 'Imagem'
+        ],
+        'back' => 'Voltar',
     ],
     'definitions' => [
         'page_title' => 'Definições',
@@ -81,13 +90,13 @@ return [
         ],
         'theme' => [
             'title' => 'Tema',
-            'sub_title' => 'Escolha entre o modo claro ou escuro.',
+            'sub_title' => 'Escolha entre modo claro ou escuro.',
             'light' => 'Claro',
             'dark' => 'Escuro',
         ],
         'profile' => [
             'title' => 'Alterações no perfil',
-            'sub_title' => 'Clique para fazer alterações no perfil',
+            'sub_title' => 'Clique para alterar as informações do perfil.',
             'name' => [
                 'title' => 'Alterar nome',
                 'sub_title' => 'Atualize o nome do seu perfil.',
@@ -107,7 +116,7 @@ return [
                 'send' => 'Guardar'
             ],
         ],
-        'signout' => "Sair de conta"
+        'signout' => "Terminar sessão"
     ],
     'create_post' => [
         'exclusive_options' => [
@@ -120,18 +129,18 @@ return [
     ],
     'create_community' => [
         'title' => 'Criar comunidade',
-        'description' => 'Aqui pode criar as suas comunidades',
+        'description' => 'Crie aqui as suas comunidades.',
         'name' => [
             'title' => 'Nome da comunidade',
-            'description'=> 'Insira o nome da comunidade',
+            'description'=> 'Insira o nome da comunidade.',
         ],
         'avatar' => [
             'title' => 'Imagem de perfil',
-            'description'=> 'Carregue a imagem de perfil',
+            'description'=> 'Carregue a imagem de perfil.',
         ],
         'background' => [
             'title' => 'Imagem de fundo',
-            'description'=> 'Carregue a imagem de fundo',
+            'description'=> 'Carregue a imagem de fundo.',
         ],
         'submit' => 'Criar',
     ],
@@ -150,7 +159,7 @@ return [
             'login' => 'Não foi possível iniciar sessão.',
             'logout' => 'Não foi possível terminar sessão.',
             'verify' => 'Não foi possível verificar a autenticação.',
-            'register' => 'Não foi possível enviar os dados de registo.',
+            'register' => 'Não foi possível concluir o registo.',
         ],
         'post' => [
             'create' => 'Não foi possível criar a publicação.',
@@ -183,8 +192,16 @@ return [
             'members' => 'Não foi possível obter os membros da comunidade.',
             'follow' => [
                 'to_follow' => 'Não foi possível seguir o perfil ou comunidade.',
-                'following' => 'Não foi possível verificar se você segue o perfil ou comunidade.',
-                'num_follow' => 'Não foi possível obter o número de seguidores.', ],
+                'following' => 'Não foi possível verificar se segue o perfil ou comunidade.',
+                'num_follow' => 'Não foi possível obter o número de seguidores.',
+            ],
         ],
+        'conversations' => [
+            'conversations' => 'Não foi possível carregar as suas conversas.',
+            'messages' => 'Não foi possível carregar as mensagens.',
+            'send_message' => 'Não foi possível enviar a mensagem.',
+            'reload' => 'Não foi possível verificar novas mensagens.',
+        ],
+        'image' => 'A imagem é demasiado grande (máx. 500KB).',
     ],
 ];
