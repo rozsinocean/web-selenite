@@ -93,7 +93,7 @@ button:hover {
 }
 
 select {
-  padding: 0.5rem;
+  padding: 0.75rem;
   background-color: var(--dark-light-gray);
   border-color: var(--dark-gray);
   border-radius: 0.5rem;
@@ -101,9 +101,17 @@ select {
 }
 
 .custom-dropdown {
+  padding: 0.3rem 1rem 0.3rem 0.5rem;
   position: relative;
   cursor: pointer;
   user-select: none;
+  align-content: center;
+  border-radius: 0.5rem;
+  transition: 0.2s all ease-in-out;
+}
+
+.custom-dropdown:hover {
+  background-color: var(--dark-gray);
 }
 
 .dropdown-list {

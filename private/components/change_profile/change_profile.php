@@ -5,7 +5,7 @@
                 <div class="flex-h selected-item">
                     <img id="avatar-create" src="<?= $base . $translation['base']['avatar'] ?>" alt="Avatar">
                     <h3 id="username-create"><?= $translation['base']['username'] ?></h3>
-                    <span class="arrow-down">▼</span>
+                    <span class="arrow-down">+</span>
                 </div>
 
                 <div class="dropdown-list" id="dropdown-list"></div>
