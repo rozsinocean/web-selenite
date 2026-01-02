@@ -15,6 +15,10 @@
   z-index: 10;
 }
 
+#create-community-form > .flex-v {
+  padding-inline: 1rem;
+}
+
 #community-name {
   background-color: var(--white);
 }

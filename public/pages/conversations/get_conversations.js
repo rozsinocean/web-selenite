@@ -52,9 +52,11 @@ export async function getConversation() {
         name.textContent = conversation.name;
 
         const last_message = document.createElement("p");
-        last_message.textContent = `${conversation.last_message_author}: ${
-          conversation.text || TRANSLATION.conversations.image.send
-        }`;
+        last_message.textContent = conversation.last_message_author
+          ? `${conversation.last_message_author}: ${
+              conversation.text || TRANSLATION.conversations.image.send
+            }`
+          : TRANSLATION.conversations.conversation.none;
 
         info.appendChild(name);
         info.appendChild(last_message);
@@ -71,7 +73,10 @@ export async function getConversation() {
         // TIME
         const timeContainer = document.createElement("div");
         timeContainer.classList.add("time");
-        const [date_str, time_str] = conversation.last_message_time.split(" ");
+        const date_time = conversation.last_message_time || "";
+        const [date_str, time_str] = date_time.includes(" ")
+          ? date_time.split(" ")
+          : ["", ""];
 
         const time_h5 = document.createElement("h5");
         time_h5.textContent = time_str;

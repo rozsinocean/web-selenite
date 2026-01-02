@@ -16,6 +16,10 @@
   z-index: 10;
 }
 
+#create-community-form > .flex-v {
+  padding-inline: 1rem;
+}
+
 #write-community {
   margin-inline: 1rem;
   margin-bottom: 0;
