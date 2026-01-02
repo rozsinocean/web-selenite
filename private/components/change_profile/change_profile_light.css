@@ -7,11 +7,10 @@
   flex-direction: column;
   gap: 0;
   border-radius: 1rem;
-  border: 1px solid var(--dark-gray);
-  box-shadow: 0 0 1.5rem var(--black);
-  background-color: var(--dark-dark-gray);
+  border: 1px solid var(--light-gray);
+  box-shadow: 0 0 1.5rem var(--light-dark-gray);
+  background-color: var(--light-light-gray);
   transition: 0.3s ease-in-out;
-  color: var(--white);
   overflow: hidden;
   z-index: 10;
 }
@@ -27,4 +26,11 @@
 #avatar-create {
   width: 2rem;
   height: 2rem;
+  object-fit: cover;
+}
+
+#change-profile-form #input-name {
+  padding: 0.75rem;
+  border: 1px solid var(--light-dark-gray);
+  background-color: var(--light-gray);
 }
