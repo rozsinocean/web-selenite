@@ -71,6 +71,7 @@ return [
     ],
     'conversations' => [
         'page_title' => 'Messages',
+        'sub_title' => 'Community Chat',
         'conversation' => [
             'none' => 'You have no conversations yet.',
             'end' => 'You’ve reached the end of your conversations.',
@@ -79,6 +80,8 @@ return [
             'send' => 'Sent an image.',
             'button' => 'Image'
         ],
+        'message' => 'Write a message...',
+        'send' => 'Send',
         'back' => 'Back',
     ],
     'definitions' => [

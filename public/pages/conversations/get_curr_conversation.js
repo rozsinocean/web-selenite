@@ -48,7 +48,7 @@ export default async function getMessages(conversation) {
       const h4 = document.createElement("h4");
       h4.textContent = name;
       const p = document.createElement("p");
-      p.textContent = "Chat da Comunidade";
+      p.textContent = TRANSLATION.conversations.sub_title;
 
       infoDiv.appendChild(h4);
       infoDiv.appendChild(p);
@@ -118,7 +118,7 @@ export default async function getMessages(conversation) {
       footer.classList.add("conversation-footer");
 
       const preview_container = document.createElement("div");
-      preview_container.id = "image-preview"; // Mantemos o ID essencial para o CSS
+      preview_container.id = "image-preview";
       preview_container.style.display = "none";
 
       const preview_image = document.createElement("img");
@@ -134,7 +134,7 @@ export default async function getMessages(conversation) {
       form.id = "conversation-form";
 
       const image_label = document.createElement("label");
-      image_label.textContent = "IMAGE";
+      image_label.textContent = TRANSLATION.conversations.image.button;
       const image_input = document.createElement("input");
       image_input.type = "file";
       image_input.accept = "image/*";
@@ -143,11 +143,11 @@ export default async function getMessages(conversation) {
 
       const message_input = document.createElement("input");
       message_input.type = "text";
-      message_input.placeholder = "Escreve uma mensagem...";
+      message_input.placeholder = TRANSLATION.conversations.message;
 
       const sendBtn = document.createElement("button");
       sendBtn.type = "submit";
-      sendBtn.textContent = "SEND";
+      sendBtn.textContent = TRANSLATION.conversations.send;
 
       form.appendChild(image_label);
       form.appendChild(message_input);
